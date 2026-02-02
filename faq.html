@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Частые вопросы | CleanBay - Септики для Иркутской области</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2A9D8F;
+            --primary-dark: #1D7874;
+            --secondary: #E76F51;
+            --accent: #E9C46A;
+            --dark: #264653;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --border: #E0E0E0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            font-weight: 400;
+            padding-top: 80px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            height: 80px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .phone {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .cart-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .cart-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            background: rgba(42, 157, 143, 0.1);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            z-index: 999;
+            padding: 1rem 0;
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 1rem 2rem;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav a:hover {
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--primary);
+        }
+
+        /* FAQ Page Styles */
+        .faq-hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 100px 0 60px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .faq-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .faq-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .faq-content {
+            padding: 40px 0 80px;
+            background: white;
+        }
+
+        .faq-category {
+            margin-bottom: 4rem;
+        }
+
+        .faq-category h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .faq-item {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 2rem;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .faq-item:hover {
+            transform: translateX(5px);
+        }
+
+        .faq-question {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-answer {
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .contact-promo {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 20px;
+            margin: 4rem 0;
+        }
+
+        .contact-promo h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-promo p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--secondary);
+            color: white;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 111, 81, 0.3);
+            text-align: center;
+            min-width: 200px;
+        }
+        
+        .btn:hover {
+            background: #D45A3C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 111, 81, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .legal-info {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 1rem;
+            line-height: 1.4;
+        }
+
+        /* Медиа-запросы для мобильных устройств */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            header {
+                height: 70px;
+                padding: 0.8rem 0;
+            }
+            
+            .faq-hero {
+                padding: 80px 0 40px;
+                margin-bottom: 40px;
+            }
+            
+            .faq-hero h1 { 
+                font-size: 2.2rem; 
+                margin-bottom: 1rem;
+            }
+            
+            .faq-hero p { 
+                font-size: 1.1rem; 
+            }
+            
+            .faq-content {
+                padding: 20px 0 60px;
+            }
+            
+            .faq-category h2 {
+                font-size: 1.8rem;
+            }
+            
+            .faq-item {
+                padding: 1.5rem;
+            }
+            
+            .faq-question {
+                font-size: 1.1rem;
+            }
+            
+            .faq-answer {
+                font-size: 0.95rem;
+            }
+            
+            .contact-promo {
+                padding: 40px 20px;
+                margin: 3rem 0;
+                border-radius: 15px;
+            }
+            
+            .contact-promo h3 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-promo p {
+                font-size: 1.1rem;
+            }
+            
+            /* Скрываем обычную навигацию на мобильных */
+            nav { 
+                display: none; 
+            }
+            
+            /* Показываем кнопку меню на мобильных */
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-right { 
+                gap: 0.8rem; 
+            }
+            
+            .phone { 
+                font-size: 0.85rem; 
+            }
+            
+            .cart-btn span { 
+                display: none; 
+            }
+            
+            .cart-btn { 
+                padding: 8px 10px; 
+            }
+            
+            .footer-links { 
+                flex-direction: column; 
+                gap: 1rem; 
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .faq-hero h1 { 
+                font-size: 1.8rem; 
+            }
+            
+            .faq-hero p { 
+                font-size: 1rem; 
+            }
+            
+            .faq-category h2 {
+                font-size: 1.6rem;
+            }
+            
+            .faq-item {
+                padding: 1.2rem;
+            }
+            
+            .contact-promo h3 {
+                font-size: 1.6rem;
+            }
+            
+            .contact-promo p {
+                font-size: 1rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .phone {
+                font-size: 0.8rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Clean<span>Bay</span></div>
+            
+            <!-- Обычная навигация для десктопа -->
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/faq" style="color: var(--primary); background: rgba(42, 157, 143, 0.1);">Вопросы</a>
+                <a href="/catalog">Каталог</a>
+                <a href="/#quiz">Расчет</a>
+            </nav>
+            
+            <div class="header-right">
+                <div class="phone">+7 (933) 190-19-82</div>
+                <a href="/cart" class="cart-btn">
+                    🛒 <span>Корзина</span>
+                    <div class="cart-count" id="cartCount">0</div>
+                </a>
+                <!-- Кнопка мобильного меню -->
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+        
+        <!-- Мобильная навигация -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="/" onclick="toggleMobileMenu()">Главная</a>
+            <a href="/faq" onclick="toggleMobileMenu()" style="color: var(--primary); background: rgba(42, 157, 143, 0.1);">Вопросы</a>
+            <a href="/catalog" onclick="toggleMobileMenu()">Каталог</a>
+            <a href="/#quiz" onclick="toggleMobileMenu()">Расчет</a>
+        </div>
+    </header>
+
+    <!-- FAQ Hero -->
+    <section class="faq-hero">
+        <div class="container">
+            <h1>Частые вопросы о септиках</h1>
+            <p>Подробные ответы на все ваши вопросы о выборе, установке и эксплуатации септиков</p>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="faq-content">
+        <div class="container">
+            <!-- Выбор и установка -->
+            <div class="faq-category">
+                <h2>🤔 Выбор и установка</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">❄️ Не замерзнет ли зимой?</div>
+                        <div class="faq-answer">
+                            <p>Септик устанавливается на глубину 2м - это средний уровень промерзания почвы в Сибирском регионе, поэтому дно септика находится в тепле. Сливаемая вода положительной температуры и, к тому же, реакция брожения (жизнедеятельность микробов) внутри септика идёт с выработкой тепла. Помимо этого во время монтажа септик укрывается пеноплексом на уровне горловины. Получается, что септик зимой работает как термос, в котором всегда тепло.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">👃 Будет ли запах на участке?</div>
+                        <div class="faq-answer">
+                            <p>Запах отсутствует, если монтаж произведен правильно. Для этого в доме должен быть фановый стояк и вентиляционный грибок в заключительном колодце канализации. Если в доме нет грамотной вентиляции, необходим альтернативный фановый стояк до входа в септик. Вентиляция септика обеспечивает правильный процесс окисления.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">🚗 Выдержит ли давление грунта?</div>
+                        <div class="faq-answer">
+                            <p>Правильный монтаж септика по инструкции обеспечивает его защиту от давления. Если нет грунтовых вод, то достаточно обсыпать септик песчано-цементной смесью. Если есть грунтовые воды, то надежность установки обеспечит якорение септика к бетонной плите, положенной на дно котлована.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">⏱️ Сколько длится монтаж "под ключ"?</div>
+                        <div class="faq-answer">
+                            <p>Как правило от четырёх до восьми часов. Если очень сложный случай, то дольше.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">🛠️ Могу ли я сделать монтаж самостоятельно?</div>
+                        <div class="faq-answer">
+                            <p>Большинство покупателей делают монтаж септика самостоятельно, четко следуя инструкции, прописанной в техническом паспорте.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Технические вопросы -->
+            <div class="faq-category">
+                <h2>🔧 Технические вопросы</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">💧 Как понять уровень грунтовых вод на участке?</div>
+                        <div class="faq-answer">
+                            <p><strong>Правильно:</strong> заказать геологию участка<br>
+                            <strong>Просто:</strong> оценить уровень воды весной (апрель-май) выкопать/пробурить яму глубиной 2 метра или до уровня грунтовых вод.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">📏 Какой толщины стенки изделий?</div>
+                        <div class="faq-answer">
+                            <p>10-15 мм</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">🔌 Что делать, если электричество непостоянное?</div>
+                        <div class="faq-answer">
+                            <p>Ограничить количество слива во время отключения электричества. Запас объема есть в каждом септике.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">🔄 Нужен постоянный сток для поддержания септика?</div>
+                        <div class="faq-answer">
+                            <p>И да, и нет, анаэробные бактерии живут в септике до 14 дней без поступления стока.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">🛑 Как подготовить септик, если не планируем пользоваться им долгое время?</div>
+                        <div class="faq-answer">
+                            <p>Если это модель для высоких грунтовых вод, то необходимо отключить септик от сети, очистить и наполнить чистой водой на треть. Если модель септика энергонезависима, то очистить и наполнить чистой водой на треть.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Эксплуатация и обслуживание -->
+            <div class="faq-category">
+                <h2>🛠️ Эксплуатация и обслуживание</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">🚗 Можно наезжать на септик машиной?</div>
+                        <div class="faq-answer">
+                            <p>Можно, но для этого нужно монтировать плиту разгрузки, наши инженеры могут сделать необходимые расчёты.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">🌳 Можно поливать очищенной водой после септика деревья и кусты?</div>
+                        <div class="faq-answer">
+                            <p>Нельзя.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">🧻 Можно пользоваться химией и сбрасывать в канализацию туалетную бумагу?</div>
+                        <div class="faq-answer">
+                            <p>Можно.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">🔧 Какое сервисное обслуживание у септика?</div>
+                        <div class="faq-answer">
+                            <p>Один раз в год нужно вызывать ассенизационную машину и откачать все камеры септика, вновь залить его чистой водой.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">⚡ Если у меня перегорит насос, где его брать?</div>
+                        <div class="faq-answer">
+                            <p>Для септика используется поплавковый погружной фекальный насос, который продаётся везде. Заменить его - 5 минут самостоятельной работы.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Гарантия и документы -->
+            <div class="faq-category">
+                <h2>📋 Гарантия и документы</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">🛡️ Есть ли гарантия на монтаж?</div>
+                        <div class="faq-answer">
+                            <p>На монтаж "под ключ" и самостоятельный монтаж четко по инструкции действует гарантия 12 месяцев - полный природный цикл.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">🏗️ Зачем засыпать песчано-цементную смесь?</div>
+                        <div class="faq-answer">
+                            <p>Песчано-цементная смесь необходима для защиты септика от подвижки грунта и корней деревьев.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контактный промо-блок -->
+            <div class="contact-promo">
+                <h3>Не нашли ответ на свой вопрос?</h3>
+                <p>Наши специалисты с радостью проконсультируют вас по любым вопросам</p>
+                <a href="/#quiz" class="btn">🔄 Получить консультацию</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CleanBay</h3>
+                    <p>Септики для Иркутской области и Республики Бурятия. Надежные решения для вашего комфорта.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📞 +7 (933) 190-19-82</p>
+                    <p>📧 info@cleanbay.ru</p>
+                    <p>📍 Иркутская обл. пос.Молодёжный 1/1А</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Режим работы</h3>
+                    <p>Пн-Пт: 9:00 - 18:00</p>
+                    <p>Сб: 10:00 - 16:00</p>
+                    <p>Вс: выходной</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    
+                    <a href="/confidentiality">Политика конфиденциальности</a>
+                </div>
+                
+                <p>ИП Осипов Андрей Сергеевич | ИНН: 380117126847</p>
+                
+                <div class="legal-info">
+                    Сайт носит информационный характер и ни при каких условиях не является публичной офертой, определяемой положениями Статьи 437(2) ГК РФ.
+                </div>
+                
+                <p style="margin-top: 1rem;">© 2024 CleanBay. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Функция для мобильного меню
+        function toggleMobileMenu() {
+            const mobileNav = document.getElementById('mobileNav');
+            mobileNav.classList.toggle('active');
+        }
+
+        // Закрытие мобильного меню при клике вне его
+        document.addEventListener('click', function(event) {
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (mobileNav.classList.contains('active') && 
+                !mobileNav.contains(event.target) && 
+                !mobileMenuBtn.contains(event.target)) {
+                mobileNav.classList.remove('active');
+            }
+        });
+
+        // Корзина
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+        
+        // Инициализация корзины при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

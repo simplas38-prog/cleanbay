@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanBay | Септики для Иркутской области и Бурятии - Современные решения</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2A9D8F;
+            --primary-dark: #1D7874;
+            --secondary: #E76F51;
+            --accent: #E9C46A;
+            --dark: #264653;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --border: #E0E0E0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            font-weight: 400;
+            padding-top: 80px; /* Добавляем отступ для фиксированной шапки */
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            height: 80px; /* Фиксированная высота шапки */
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .phone {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+            white-space: nowrap; /* Запрещаем перенос номера */
+        }
+
+        .cart-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .cart-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            background: rgba(42, 157, 143, 0.1);
+        }
+        
+     /* Hero Section */
+.hero {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%);
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 0;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.03"><polygon fill="white" points="0,1000 1000,0 1000,1000"/></svg>');
+}
+
+.hero-content {
+    position: relative;
+    color: white;
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center; /* Центрируем содержимое */
+    gap: 10px;
+    background: var(--secondary);
+    color: white;
+    padding: 16px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(231, 111, 81, 0.3);
+    text-align: center;
+    min-width: 200px; /* Минимальная ширина для одинакового размера */
+    flex: 1; /* Равномерное распределение в группе */
+    max-width: 280px; /* Максимальная ширина */
+}
+
+.btn:hover {
+    background: #D45A3C;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(231, 111, 81, 0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid white;
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--dark);
+}
+
+.btn-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Storage & Installment Section */
+.storage-installment-section {
+    background: linear-gradient(135deg, var(--accent) 0%, #F4A261 100%);
+    color: var(--dark);
+    padding: 60px 0;
+    margin: 40px 0;
+    border-radius: 20px;
+}
+
+.storage-installment-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.storage-block, .installment-block {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.installment-block {
+    background: rgba(255, 255, 255, 0.95);
+    border-left: 4px solid var(--primary);
+}
+
+.section-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.installment-features {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.installment-feature {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0.5rem 0;
+    font-size: 1rem;
+    text-align: left;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.installment-cta {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+/* Schemes Section */
+.schemes-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.schemes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.scheme-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.scheme-image {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scheme-image img {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 6px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    object-fit: contain;
+}
+
+/* Image Modal */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    display: block;
+    margin: auto;
+    max-width: 90%;
+    max-height: 90%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2001;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: var(--secondary);
+}
+
+#modalCaption {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    text-align: center;
+    font-size: 1.1rem;
+    background: rgba(0,0,0,0.7);
+    padding: 10px 20px;
+    border-radius: 25px;
+}
+
+/* Documentation Section */
+.documentation-section {
+    padding: 80px 0;
+    background: var(--light);
+    border-top: 1px solid var(--border);
+}
+
+.docs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.doc-category {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.doc-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.doc-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--dark);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.docs-notice {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    background: rgba(42, 157, 143, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+}
+
+/* Медиа-запросы для мобильных устройств */
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+    
+    header {
+        height: 70px;
+        padding: 0.8rem 0;
+    }
+    
+    .hero {
+        min-height: calc(100vh - 70px);
+    }
+    
+    .hero h1 { 
+        font-size: 2.2rem; 
+        margin-bottom: 1rem;
+    }
+    
+    .hero p { 
+        font-size: 1.1rem; 
+        margin-bottom: 2rem;
+    }
+    
+    .section-header h2 { 
+        font-size: 1.8rem; 
+    }
+    
+    .btn-group { 
+        flex-direction: column; 
+        gap: 1rem;
+    }
+    
+    .btn {
+        padding: 14px 25px;
+        font-size: 0.95rem;
+        min-width: 100%;
+        max-width: 100%;
+    }
+    
+    .quiz-container { 
+        padding: 1.5rem; 
+    }
+    
+    /* Скрываем обычную навигацию на мобильных */
+    nav { 
+        display: none; 
+    }
+    
+    /* Показываем кнопку меню на мобильных */
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .benefits-grid { 
+        grid-template-columns: 1fr; 
+    }
+    
+    .header-right { 
+        gap: 0.8rem; 
+    }
+    
+    .phone { 
+        font-size: 0.85rem; 
+    }
+    
+    .cart-btn span { 
+        display: none; 
+    }
+    
+    .cart-btn { 
+        padding: 8px 10px; 
+    }
+    
+    .footer-links { 
+        flex-direction: column; 
+        gap: 0.8rem; 
+    }
+    
+    .logo {
+        font-size: 1.3rem;
+    }
+    
+    .catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .product-card {
+        margin-bottom: 1rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .advantages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .work-steps {
+        grid-template-columns: 1fr;
+    }
+    
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .compliance-badges {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .badge {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    /* Адаптация новых блоков */
+    .storage-installment-section {
+        padding: 40px 0;
+        margin: 20px 0;
+    }
+    
+    .storage-block, .installment-block {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .schemes-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .scheme-card {
+        padding: 1rem;
+    }
+    
+    .scheme-image {
+        min-height: 200px;
+        padding: 0.8rem;
+    }
+    
+    .docs-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .doc-category {
+        padding: 1rem;
+    }
+    
+    .modal-content {
+        max-width: 95%;
+        max-height: 80%;
+    }
+    
+    .modal-close {
+        top: 10px;
+        right: 20px;
+        font-size: 30px;
+    }
+    
+    .installment-feature {
+        justify-content: flex-start;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 { 
+        font-size: 1.8rem; 
+    }
+    
+    .hero p { 
+        font-size: 1rem; 
+    }
+    
+    .section-header h2 { 
+        font-size: 1.6rem; 
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+    
+    .phone {
+        font-size: 0.8rem;
+    }
+    
+    .logo {
+        font-size: 1.2rem;
+    }
+    
+    .storage-installment-section {
+        padding: 30px 0;
+        margin: 15px 0;
+    }
+    
+    .storage-block, .installment-block {
+        padding: 1rem;
+    }
+    
+    .scheme-image {
+        min-height: 180px;
+    }
+}
+
+        /* Остальные стили остаются без изменений */
+        /* Storage Section */
+        .storage-section {
+            background: linear-gradient(135deg, var(--accent) 0%, #F4A261 100%);
+            color: var(--dark);
+            padding: 60px 0;
+            margin: 40px 0;
+            border-radius: 20px;
+        }
+
+        .storage-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .storage-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+        }
+        
+        .quiz-step {
+            display: none;
+        }
+        
+        .quiz-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin: 8px 0;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: rgba(42, 157, 143, 0.05);
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: rgba(42, 157, 143, 0.1);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* About Product Section */
+        .about-product {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .product-story {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 3rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .product-story h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* Advantages Section */
+        .advantages-section {
+            margin: 3rem 0;
+        }
+
+        .advantages-section h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .advantage-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .advantage-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .advantage-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            margin: 3rem 0;
+        }
+
+        .how-it-works h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .work-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .work-step {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+        
+        /* Catalog Section */
+        .catalog {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            letter-spacing: -1px;
+        }
+        
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: auto;
+            height: 100%;
+            object-fit: contain;
+            max-width: 100%;
+            padding: 10px;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--secondary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+        
+        .product-features li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .price-note {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+        
+        /* Блок для Байкала */
+        .baikal-special {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .baikal-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .baikal-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .compliance-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            background: rgba(255,255,255,0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .phone-input {
+            font-family: monospace;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .checkbox-group input {
+            margin-top: 0.2rem;
+        }
+        
+        .checkbox-group label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.4;
+        }
+        
+        .checkbox-group a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .faq-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .legal-info {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 1rem;
+            line-height: 1.4;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            z-index: 999;
+            padding: 1rem 0;
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 1rem 2rem;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav a:hover {
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Clean<span>Bay</span></div>
+            
+            <!-- Обычная навигация для десктопа -->
+            <nav>
+                <a href="/index">Главная</a>
+                <a href="/faq">Вопросы</a>
+                <a href="/catalog">Каталог</a>
+                <a href="#quiz">Расчет</a>
+            </nav>
+            
+            <div class="header-right">
+                <div class="phone">+7 (933) 190-19-82</div>
+                <a href="/cart" class="cart-btn">
+                    🛒 <span>Корзина</span>
+                    <div class="cart-count" id="cartCount">0</div>
+                </a>
+                <!-- Кнопка мобильного меню -->
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+        
+        <!-- Мобильная навигация -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="/index" onclick="toggleMobileMenu()">Главная</a>
+            <a href="/faq" onclick="toggleMobileMenu()">Вопросы</a>
+            <a href="/catalog" onclick="toggleMobileMenu()">Каталог</a>
+            <a href="#quiz" onclick="toggleMobileMenu()">Расчет</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Септики для частного дома и бизнеса <span class="text-accent">с гарантией</span></h1>
+                <p>Профессиональные решения для загородной канализации. Работаем по всей Иркутской области и Республике Бурятия.</p>
+                <div class="btn-group">
+                    <button class="btn" onclick="startQuiz()">
+                        🚀 Рассчитать стоимость
+                    </button>
+                    <a href="/catalog" class="btn btn-outline">
+                        📦 Смотреть каталог
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+            <div class="section-header">
+                <h2>Подбор идеального септика</h2>
+                <p>Ответьте на 7 вопросов и получите точный расчет стоимости</p>
+            </div>
+            
+            <div class="quiz-container">
+                <div class="progress-bar">
+                    <div class="progress" id="quizProgress"></div>
+                </div>
+                
+                <div id="quizSteps">
+                    <!-- Step 1 - Регион -->
+                    <div class="quiz-step active" id="step1">
+                        <h3>1. Выберите ваш регион</h3>
+                        <button class="quiz-option" onclick="selectOption(1, 'Иркутская область')">Иркутская область</button>
+                        <button class="quiz-option" onclick="selectOption(1, 'Республика Бурятия')">Республика Бурятия</button>
+                        <button class="quiz-option" onclick="selectOption(1, 'Другой регион')">Другой регион</button>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="quiz-step" id="step2">
+                        <h3>2. Выберите тип объекта</h3>
+                        <button class="quiz-option" onclick="selectOption(2, 'Дача')">Дача</button>
+                        <button class="quiz-option" onclick="selectOption(2, 'Коттедж')">Коттедж</button>
+                        <button class="quiz-option" onclick="selectOption(2, 'Гостиница')">Гостиница</button>
+                        <button class="quiz-option" onclick="selectOption(2, 'Промышленный объект')">Промышленный объект</button>
+                        <button class="quiz-option" onclick="selectOption(2, 'Другое')">Другое</button>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="quiz-step" id="step3">
+                        <h3>3. Сколько человек будет пользоваться канализацией?</h3>
+                        <button class="quiz-option" onclick="selectOption(3, '1-3 человека')">1-3 человека</button>
+                        <button class="quiz-option" onclick="selectOption(3, '4-6 человек')">4-6 человек</button>
+                        <button class="quiz-option" onclick="selectOption(3, '7-11 человек')">7-11 человек</button>
+                        <button class="quiz-option" onclick="selectOption(3, '12+ человек')">12+ человек</button>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="quiz-step" id="step4">
+                        <h3>4. Как планируете использовать канализацию?</h3>
+                        <button class="quiz-option" onclick="selectOption(4, 'Круглогодично')">Круглогодично</button>
+                        <button class="quiz-option" onclick="selectOption(4, 'Зимой не пользуюсь')">Зимой не пользуюсь</button>
+                        <button class="quiz-option" onclick="selectOption(4, 'Зимой пользуюсь редко')">Зимой пользуюсь редко</button>
+                        <button class="quiz-option" onclick="selectOption(4, 'Пока не решил')">Пока не решил</button>
+                    </div>
+                    
+                    <!-- Step 5 -->
+                    <div class="quiz-step" id="step5">
+                        <h3>5. Куда будем отводить очищенную воду?</h3>
+                        <button class="quiz-option" onclick="selectOption(5, 'На грунт')">На грунт</button>
+                        <button class="quiz-option" onclick="selectOption(5, 'В дренажный колодец')">В дренажный колодец</button>
+                        <button class="quiz-option" onclick="selectOption(5, 'В ливневую канаву')">В ливневую канаву</button>
+                        <button class="quiz-option" onclick="selectOption(5, 'Ещё не решил')">Ещё не решил</button>
+                    </div>
+                    
+                    <!-- Step 6 -->
+                    <div class="quiz-step" id="step6">
+                        <h3>6. В какие сроки планируете монтаж?</h3>
+                        <button class="quiz-option" onclick="selectOption(6, 'Уже нужно')">Уже нужно</button>
+                        <button class="quiz-option" onclick="selectOption(6, 'В течение недели')">В течение недели</button>
+                        <button class="quiz-option" onclick="selectOption(6, 'В течение месяца')">В течение месяца</button>
+                        <button class="quiz-option" onclick="selectOption(6, 'В течение 2-3 месяцев')">В течение 2-3 месяцев</button>
+                        <button class="quiz-option" onclick="selectOption(6, 'Пока не решили')">Пока не решили</button>
+                    </div>
+                    
+                    <!-- Step 7 -->
+                    <div class="quiz-step" id="step7">
+                        <h3>7. Выберите Ваш подарок:</h3>
+                        <button class="quiz-option" onclick="selectOption(7, 'Аварийная сигнализация')">Аварийная сигнализация (защитит от переполнения)</button>
+                        <button class="quiz-option" onclick="selectOption(7, 'Дренажный насос')">Дренажный насос</button>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="quiz-step" id="contactForm">
+                        <h3>Получите расчет стоимости и подарок!</h3>
+                        <div class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Ваше имя *</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Номер телефона *</label>
+                                <input type="tel" id="phone" class="phone-input" required 
+                                       placeholder="+7 (___) ___-__-__"
+                                       oninput="formatPhone(this)" 
+                                       onblur="validatePhone(this)">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email">
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="privacy" checked>
+                                <label for="privacy">
+                                    Я согласен на обработку персональных данных в соответствии с 
+                                    <a href="#">политикой конфиденциальности</a>
+                                </label>
+                            </div>
+                            <button class="btn" onclick="submitForm()">Получить расчет и подарок</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; text-align: center;">
+                    <button class="btn btn-outline" onclick="prevStep()" id="prevBtn" style="display: none; background: var(--gray);">Назад</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offer for Developers -->
+<section class="developers-section" style="background: linear-gradient(135deg, #264653 0%, #2A9D8F 100%); color: white; padding: 80px 0; margin: 40px 0; border-radius: 20px;">
+    <div class="container">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <div style="display: inline-block; background: #E76F51; color: white; padding: 8px 16px; border-radius: 25px; font-weight: 600; margin-bottom: 1.5rem; font-size: 1rem;">🏗️ СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ</div>
+            <h2 style="font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.2;">Септики оптом для застройщиков и девелоперов</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Уникальные условия для строительных компаний, застройщиков коттеджных поселков и девелоперов</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">💰</div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; font-weight: 600;">Фиксация цен 2025</h3>
+                    <p>Зафиксируйте цены на весь строительный сезон 2026</p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">🚚</div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; font-weight: 600;">Бесплатное хранение</h3>
+                    <p>Ответственное хранение на складе до монтажа</p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">⚡</div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; font-weight: 600;">Приоритетный монтаж</h3>
+                    <p>Внеочередная установка на ваших объектах</p>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                <a href="/developers-offer" class="btn" style="background: #E76F51; min-width: 220px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;">
+                    📋 Полное предложение
+                </a>
+                
+            </div>
+            
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.7;">
+                *Предложение действует до 31 декабря 2025 года 
+            </p>
+        </div>
+    </div>
+</section>
+
+    <!-- About Product Section -->
+    <section class="about-product">
+        <div class="container">
+            <div class="section-header">
+                <h2>Септик, который работает <span class="text-primary">без вашего участия</span></h2>
+                <p>Закопайте и забудьте - именно так должен работать идеальный септик</p>
+            </div>
+
+            <div class="product-story">
+                <h3>Устали от проблем с канализацией?</h3>
+                <p>Большинство владельцев септиков сталкиваются с регулярными хлопотами: вызов ассенизаторов, борьба с запахами, постоянное обслуживание. Но есть решение, которое избавит вас от этих забот.</p>
+                
+                <p>Если вы цените свое время и комфорт, септики Биопорт созданы специально для вас.</p>
+
+                <p style="margin-top: 1.5rem;"><strong>Септики Биопорт изготовлены из высокопрочного полиэтилена.</strong> Это бесшовные емкости, которые прослужат вам более 50 лет, потому что не боятся агрессивного воздействия внешней среды и не подвержены коррозии. Нашим септикам требуется минимальный уход: раз в год, а то и реже необходимо очистить резервуар от твердого осадка. Одним из главных преимуществ наших септиков является высокая степень очистки вод, что подтверждено экспертным заключением.</p>
+            </div>
+
+            <!-- Преимущества -->
+            <div class="advantages-section">
+                <h3>Преимущества септиков для частного дома Биопорт</h3>
+                <div class="advantages-grid">
+                    <div class="advantage-card">
+                        <div class="advantage-icon">⚡</div>
+                        <h4>Энергонезависимый</h4>
+                        <p>Не требует подключения к электрической сети</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">🏗️</div>
+                        <h4>Небольшой вес</h4>
+                        <p>Позволяет провести монтаж самостоятельно</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">🛡️</div>
+                        <h4>Надежность конструкции</h4>
+                        <p>Бесшовная емкость из высокопрочного материала с ребрами жесткости</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">🔬</div>
+                        <h4>Не требует добавления бактерий</h4>
+                        <p>Бактерии живут в массе активного ила и самовоспроизводятся</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">🌿</div>
+                        <h4>Экологичность</h4>
+                        <p>Высокая степень очистки вод, подтвержденная экспертами</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">🔧</div>
+                        <h4>Легкая замена насоса</h4>
+                        <p>Конструкция позволяет проводить замену самому</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Принцип работы -->
+            <div class="how-it-works">
+                <h3>Принцип работы септиков Биопорт</h3>
+                <div class="work-steps">
+                    <div class="work-step">
+                        <div class="step-number">1</div>
+                        <h4>Первичное отстаивание</h4>
+                        <p>Первая камера используется как отстойник. Здесь сточные воды под действием силы тяжести разделяются на фракции. Более тяжелые частицы выпадают в виде осадка на дно камеры, а более легкие всплывают на поверхность.</p>
+                    </div>
+                    <div class="work-step">
+                        <div class="step-number">2</div>
+                        <h4>Биологическая очистка</h4>
+                        <p>Относительно очищенный сток поступает во вторую камеру. Под воздействием анаэробных бактерий поступившая масса разлагается на простые вещества, которые впоследствии выпадают в осадок.</p>
+                    </div>
+                    <div class="work-step">
+                        <div class="step-number">3</div>
+                        <h4>Финальное осветление</h4>
+                        <p>В третьей камере происходит окончательное отстаивание сточных вод, а также финишная биологическая очистка и осветление воды. Далее очищенный сток самотеком попадает в дренажный тоннель.</p>
+                    </div>
+                </div>
+
+                <!-- Схемы работы -->
+<div class="schemes-section">
+    <h3 style="text-align: center; font-size: 1.8rem; margin-bottom: 2rem; color: #264653; font-weight: 700;">Схемы работы септиков</h3>
+    
+    <div class="schemes-grid">
+                        <!-- Схема 1 -->
+                        <div class="scheme-card">
+                            <h5>Схема работы септика Биопорт 2.5</h5>
+                            <div class="scheme-image" onclick="openImageModal('https://m-files.cdn1.cc/lpfile/6/1/f/61fa5ee37c16aa714f811ec0bc20dbe7.jpg', 'Схема работы септика Биопорт 2.5')">
+                                <img src="https://m-files.cdn1.cc/lpfile/e/e/f/eef7dc25669606fc269d08d4e1195a63.png" 
+                                     alt="Схема работы септика Биопорт 2.5" 
+                                     loading="lazy">
+                            </div>
+                            <p style="margin-top: 1rem; font-size: 0.9rem; color: #6C757D;">Нажмите для увеличения</p>
+                        </div>
+                        
+                        <!-- Схема 2 -->
+                        <div class="scheme-card">
+                            <h5>Схема работы септика Биопорт 2.5H</h5>
+                            <div class="scheme-image" onclick="openImageModal('https://m-files.cdn1.cc/lpfile/6/1/f/61fa5ee37c16aa714f811ec0bc20dbe7.jpg', 'Схема работы септика Биопорт 2.5H')">
+                                <img src="https://m-files.cdn1.cc/lpfile/6/1/f/61fa5ee37c16aa714f811ec0bc20dbe7.jpg" 
+                                     alt="Схема работы септика Биопорт 2.5H" 
+                                     loading="lazy">
+                            </div>
+                            <p style="margin-top: 1rem; font-size: 0.9rem; color: #6C757D;">Нажмите для увеличения</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="text-align: center; margin-top: 2rem; font-style: italic;">Пластиковый септик Биопорт и грамотно организованное дренажное поле - это эффективная система канализации для вашего дома или дачи.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Storage & Installment Section -->
+    <section class="storage-installment-section">
+        <div class="container">
+            <div class="storage-installment-content">
+                <!-- Блок ответхранения -->
+                <div class="storage-block">
+                    <div class="section-badge">🎁 Ответхранение</div>
+                    <h2>Забронируйте септик заранее!</h2>
+                    <p>Наши септики можно забронировать заранее, и они будут ждать вас на складе до момента, когда ваш участок будет готов к монтажу.</p>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🛡️</div>
+                            <h3>Застрахованы от изменения цен</h3>
+                            <p>Вы оплачиваете септик сейчас, и возможные колебания цен вас не коснутся</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">⚡</div>
+                            <h3>Приоритет на монтаж</h3>
+                            <p>С августа у нас начинается очередь на монтажи. Приоритет отдаем заказам из списка ответхранения</p>
+                        </div>
+                    </div>
+                </div>
+                
+           <!-- Блок рассрочки -->
+<div style="background: rgba(255, 255, 255, 0.95); padding: 2rem; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-left: 4px solid #2A9D8F; text-align: center;">
+    <div style="display: inline-block; background: #E76F51; color: white; padding: 8px 16px; border-radius: 25px; font-weight: 600; margin-bottom: 1.5rem; font-size: 1rem;">💳 Рассрочка</div>
+    <h2 style="font-size: 1.8rem; margin-bottom: 1rem; color: #264653;">Рассрочка без банков и процентов</h2>
+    <p style="font-size: 1.1rem; margin-bottom: 2rem;">Приобретайте септик комфортно с нашей собственной программой рассрочки</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 1rem; background: rgba(42, 157, 143, 0.1); border-radius: 8px; text-align: left; justify-content: center;">
+            <span style="font-size: 1.2rem; color: #2A9D8F;">✅</span>
+            <span style="font-weight: 500;">Без банков и кредитных историй</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 1rem; background: rgba(42, 157, 143, 0.1); border-radius: 8px; text-align: left; justify-content: center;">
+            <span style="font-size: 1.2rem; color: #2A9D8F;">✅</span>
+            <span style="font-weight: 500;">Без переплат и процентов</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 1rem; background: rgba(42, 157, 143, 0.1); border-radius: 8px; text-align: left; justify-content: center;">
+            <span style="font-size: 1.2rem; color: #2A9D8F;">✅</span>
+            <span style="font-weight: 500;">Первоначальный взнос от 30%</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 1rem; background: rgba(42, 157, 143, 0.1); border-radius: 8px; text-align: left; justify-content: center;">
+            <span style="font-size: 1.2rem; color: #2A9D8F;">✅</span>
+            <span style="font-weight: 500;">Срок рассрочки до 6 месяцев</span>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #E0E0E0;">
+        <p style="margin-bottom: 1.5rem;"><strong>Условия ответхранения и рассрочки уточняйте у наших менеджеров!</strong></p>
+        <button class="btn" onclick="document.getElementById('quiz').scrollIntoView({behavior: 'smooth'})" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #E76F51; color: white; padding: 16px 30px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(231, 111, 81, 0.3); min-width: 200px;">
+            📞 Узнать условия
+        </button>
+    </div>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog" id="catalog">
+        <div class="container">
+            <div class="section-header">
+                <h2>Наши <span class="text-primary">решения</span></h2>
+                <p>Подберем оптимальный септик для вашего дома и участка</p>
+            </div>
+            
+            <div class="catalog-grid">
+                <!-- Септик Биопорт 2.5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://m-files.cdn1.cc/lpfile/0/8/8/088d7749ede2bb5be3224b03c080e1f0/-/resize/600/f.png" alt="Септик Биопорт 2.5">
+                        <div class="product-badge">Хит</div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Септик Биопорт 2.5</h3>
+                        <ul class="product-features">
+                            <li>👥 4-5 человек</li>
+                            <li>📏 Объем: 2500 л</li>
+                            <li>⚡ Энергонезависимый</li>
+                            <li>🔄 Степень очистки: 98%</li>
+                            <li>🏠 Для частного дома</li>
+                        </ul>
+                        <div class="product-price">89 900₽</div>
+                        <p class="price-note">Базовая комплектация</p>
+                        <button class="btn" onclick="addToCart('Септик Биопорт 2.5', 69900)">Выбрать</button>
+                    </div>
+                </div>
+
+                <!-- Накопительный септик 2.5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://m-files.cdn1.cc/lpfile/2/6/5/26564a93e21fd23fa5d8b2c12695819c/-/resize/600/f.png" alt="Накопительный септик 2.5">
+                        <div class="product-badge">Эконом</div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Накопительный септик 2.5</h3>
+                        <ul class="product-features">
+                            <li>👥 Для 4-5 человек</li>
+                            <li>📏 Объем: 2500 л</li>
+                            <li>🔄 Требует откачки</li>
+                            <li>💰 Экономичный вариант</li>
+                            <li>🏡 Альтернатива выгребной яме</li>
+                        </ul>
+                        <div class="product-price">72 900 ₽</div>
+                        <p class="price-note">Объем 2500 литров</p>
+                        <button class="btn" onclick="addToCart('Накопительный септик 2.5', 52900)">Выбрать</button>
+                    </div>
+                </div>
+
+                <!-- Станция Биопорт 2.5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://m-files.cdn1.cc/lpfile/f/b/a/fbaeb5453ba9805aaf32aa89ea669aad/-/resize/600/f.png" alt="Станция Биопорт 2.5">
+                        <div class="product-badge">Премиум</div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Станция Биопорт 2.5</h3>
+                        <ul class="product-features">
+                            <li>👥 6 человек</li>
+                            <li>📏 Объем: 2500 л</li>
+                            <li>⚡ Энергозависимая</li>
+                            <li>🔬 Биологическая очистка</li>
+                            <li>💧 Очистка до 98%</li>
+                        </ul>
+                        <div class="product-price">129 900 ₽</div>
+                        <p class="price-note">Для постоянного проживания</p>
+                        <button class="btn" onclick="addToCart('Станция Биопорт 2.5', 129900)">Выбрать</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="/catalog" class="btn">Смотреть весь каталог</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок для Байкала -->
+    <section class="baikal-special">
+        <div class="container">
+            <div class="baikal-content">
+                <h2>Мы родились на Байкале, поэтому бережём его</h2>
+                <p>Как местные жители, мы понимаем всю ответственность за сохранение уникальной природы Байкальского региона. Наши септики соответствуют самым строгим экологическим стандартам.</p>
+                
+                <div class="compliance-badges">
+                    <div class="badge">✅ Экологичный стандарт</div>
+                    <div class="badge">🌿 Безопасность для природы</div>
+                    <div class="badge">💧 Чистая вода Байкала</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ответы на важные вопросы</h2>
+                <p>Все, что вы хотели знать о надежной канализации</p>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>❄️ Не замерзнет ли зимой?</h4>
+                    <p>Септик устанавливается на глубину 2м - это средний уровень промерзания почвы в Сибирском регионе. Сливаемая вода положительной температуры и реакция брожения внутри септика идёт с выработкой тепла. Помимо этого во время монтажа септик укрывается пеноплексом. Получается, что септик зимой работает как термос.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>👃 Будет ли запах на участке?</h4>
+                    <p>Запах отсутствует, если монтаж произведен правильно. Для этого в доме должен быть фановый стояк и вентиляционный грибок в заключительном колодце канализации. Вентиляция септика обеспечивает правильный процесс окисления.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>🚗 Выдержит ли давление грунта?</h4>
+                    <p>Правильный монтаж септика по инструкции обеспечивает его защиту от давления. Если нет грунтовых вод, то достаточно обсыпать септик песчано-цементной смесью. Если есть грунтовые воды, то надежность установки обеспечит якорение септика к бетонной плите.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>⏱️ Сколько длится монтаж?</h4>
+                    <p>Как правило от четырёх до восьми часов. Если очень сложный случай, то дольше.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>🛠️ Сможете установить сами?</h4>
+                    <p>Большинство покупателей делают монтаж септика самостоятельно, четко следуя инструкции, прописанной в техническом паспорте.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>🔌 Что при отключении электричества?</h4>
+                    <p>Основные модели энергонезависимы. Для моделей с насосами достаточно ограничить количество слива во время отключения электричества. Запас объема есть в каждом септике.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <p>Остались вопросы? Посмотрите полный список на странице часто задаваемых вопросов.</p>
+                <a href="/faq" class="btn" style="margin-top: 1rem;">Смотреть все вопросы</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Почему выбирают <span class="text-primary">CleanBay</span></h2>
+                <p>Мы обеспечиваем надежность и комфорт для вашего дома</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Быстрая доставка</h3>
+                    <p>Доставим оборудование в любую точку Иркутской области и Бурятии за 1-2 дня</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Монтаж за 1 день</h3>
+                    <p>Профессиональная установка под ключ всего за один рабочий день</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Гарантия 5 лет</h3>
+                    <p>Расширенная гарантия на оборудование и монтажные работы</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Для Сибирского региона</h3>
+                    <p>Учитываем особенности грунтов и климата Иркутской области и Бурятии</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Documentation Section -->
+<section style="padding: 80px 0; background: #F8F9FA; border-top: 1px solid #E0E0E0;">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; color: #264653; letter-spacing: -1px;">Техническая документация</h2>
+            <p style="font-size: 1.1rem; color: #6C757D; max-width: 600px; margin: 0 auto;">Вся необходимая информация для принятия решения</p>
+        </div>
+        
+        <!-- Первая линия - Габариты -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+            <!-- Док 1 -->
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border: 1px solid #E0E0E0; text-align: center; transition: all 0.3s ease; cursor: pointer; border-left: 4px solid #2A9D8F;" 
+                 onclick="openImageModal('https://m-files.cdn1.cc/lpfile/3/6/5/3651f6ede3843ade134f31e53e4789b2.png', 'Габариты септиков 1.5 и 1.5Н')">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">📐</div>
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #264653; font-weight: 600;">Габариты септиков 1.5 и 1.5Н</h3>
+                <div style="background: #F8F9FA; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                    <img src="https://m-files.cdn1.cc/lpfile/3/6/5/3651f6ede3843ade134f31e53e4789b2.png" 
+                         alt="Габариты септиков 1.5 и 1.5Н"
+                         style="max-width: 100%; max-height: 180px; border-radius: 6px; object-fit: contain;">
+                </div>
+                <p style="color: #6C757D; font-size: 0.9rem; margin-top: 1rem;">Нажмите для просмотра</p>
+            </div>
+            
+            <!-- Док 2 -->
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border: 1px solid #E0E0E0; text-align: center; transition: all 0.3s ease; cursor: pointer; border-left: 4px solid #2A9D8F;" 
+                 onclick="openImageModal('https://m-files.cdn1.cc/lpfile/8/4/f/84fe40d44a5d8485052e11c90c116b04.png', 'Габариты септиков 2.5 и 2.5Н')">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">📐</div>
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #264653; font-weight: 600;">Габариты септиков 2.5 и 2.5Н</h3>
+                <div style="background: #F8F9FA; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                    <img src="https://m-files.cdn1.cc/lpfile/8/4/f/84fe40d44a5d8485052e11c90c116b04.png" 
+                         alt="Габариты септиков 2.5 и 2.5Н"
+                         style="max-width: 100%; max-height: 180px; border-radius: 6px; object-fit: contain;">
+                </div>
+                <p style="color: #6C757D; font-size: 0.9rem; margin-top: 1rem;">Нажмите для просмотра</p>
+            </div>
+            
+            <!-- Док 3 -->
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border: 1px solid #E0E0E0; text-align: center; transition: all 0.3s ease; cursor: pointer; border-left: 4px solid #2A9D8F;" 
+                 onclick="openImageModal('https://m-files.cdn1.cc/lpfile/7/7/3/773bb2f6a2308f544f33985150342bdb.png', 'Габариты септиков 3 и 3Н')">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">📐</div>
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #264653; font-weight: 600;">Габариты септиков 3 и 3Н</h3>
+                <div style="background: #F8F9FA; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                    <img src="https://m-files.cdn1.cc/lpfile/7/7/3/773bb2f6a2308f544f33985150342bdb.png" 
+                         alt="Габариты септиков 3 и 3Н"
+                         style="max-width: 100%; max-height: 180px; border-radius: 6px; object-fit: contain;">
+                </div>
+                <p style="color: #6C757D; font-size: 0.9rem; margin-top: 1rem;">Нажмите для просмотра</p>
+            </div>
+        </div>
+        
+        <!-- Вторая линия - Габариты и PDF -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+            <!-- Док 4 -->
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border: 1px solid #E0E0E0; text-align: center; transition: all 0.3s ease; cursor: pointer; border-left: 4px solid #2A9D8F;" 
+                 onclick="openImageModal('https://m-files.cdn1.cc/lpfile/b/5/c/b5ca598e644bbb98e3c60548d67a1349.png', 'Габариты септиков 4 и 4Н')">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">📐</div>
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #264653; font-weight: 600;">Габариты септиков 4 и 4Н</h3>
+                <div style="background: #F8F9FA; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                    <img src="https://m-files.cdn1.cc/lpfile/b/5/c/b5ca598e644bbb98e3c60548d67a1349.png" 
+                         alt="Габариты септиков 4 и 4Н"
+                         style="max-width: 100%; max-height: 180px; border-radius: 6px; object-fit: contain;">
+                </div>
+                <p style="color: #6C757D; font-size: 0.9rem; margin-top: 1rem;">Нажмите для просмотра</p>
+            </div>
+            
+            <!-- Док 5 -->
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border: 1px solid #E0E0E0; text-align: center; transition: all 0.3s ease; cursor: pointer; border-left: 4px solid #E76F51;" 
+                 onclick="downloadPDF('https://disk.360.yandex.ru/i/NPxYvl1TQiAUEA', 'Технический паспорт.pdf')">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">📑</div>
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #264653; font-weight: 600;">Технический паспорт.pdf</h3>
+                <div style="background: #F8F9FA; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                    <img src="2025-12-03_11-49-57.png" 
+                         alt="Технический паспорт"
+                         style="max-width: 100%; max-height: 180px; border-radius: 6px; object-fit: contain;">
+                </div>
+                <p style="color: #6C757D; font-size: 0.9rem; margin-top: 1rem;">Нажмите для скачивания</p>
+            </div>
+            
+            <!-- Док 6 -->
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border: 1px solid #E0E0E0; text-align: center; transition: all 0.3s ease; cursor: pointer; border-left: 4px solid #E76F51;" 
+                 onclick="downloadPDF('https://disk.360.yandex.ru/d/MpqwC94kCBHGIQ', 'Экспертное заключение.pdf')">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">📑</div>
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #264653; font-weight: 600;">Экспертное заключение.pdf</h3>
+                <div style="background: #F8F9FA; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                    <img src="2025-12-03_11-47-46.png" 
+                         alt="Экспертное заключение"
+                         style="max-width: 100%; max-height: 180px; border-radius: 6px; object-fit: contain;">
+                </div>
+                <p style="color: #6C757D; font-size: 0.9rem; margin-top: 1rem;">Нажмите для скачивания</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem; padding: 1rem; background: rgba(42, 157, 143, 0.1); border-radius: 8px; border-left: 4px solid #2A9D8F;">
+            <p>💡 <strong>Все документы доступны для просмотра и скачивания</strong> - нажмите на нужный документ</p>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CleanBay</h3>
+                    <p>Септики для Иркутской области и Республики Бурятия. Надежные решения для вашего комфорта.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📞 +7 (933) 190-19-82</p>
+                    <p>📧 info@cleanbay.ru</p>
+                    <p>📍 Иркутская обл. пос.Молодёжный 1/1А</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Режим работы</h3>
+                    <p>Пн-Пт: 9:00 - 18:00</p>
+                    <p>Сб: 10:00 - 16:00</p>
+                    <p>Вс: выходной</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Соглашение об обработке персональных данных</a>
+                    <a href="#">Политика конфиденциальности</a>
+                </div>
+                
+                <p>ИП Осипов Андрей Сергеевич | ИНН: 380117126847</p>
+                
+                <div class="legal-info">
+                    Сайт носит информационный характер и ни при каких условиях не является публичной офертой, определяемой положениями Статьи 437(2) ГК РФ.
+                </div>
+                
+                <p style="margin-top: 1rem;">© 2024 CleanBay. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для изображений -->
+    <div id="imageModal" class="image-modal">
+        <span class="modal-close" onclick="closeImageModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="modalCaption"></div>
+    </div>
+
+   <script>
+    // Функция для мобильного меню
+    function toggleMobileMenu() {
+        const mobileNav = document.getElementById('mobileNav');
+        mobileNav.classList.toggle('active');
+    }
+
+    // Закрытие мобильного меню при клике вне его
+    document.addEventListener('click', function(event) {
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        
+        if (mobileNav.classList.contains('active') && 
+            !mobileNav.contains(event.target) && 
+            !mobileMenuBtn.contains(event.target)) {
+            mobileNav.classList.remove('active');
+        }
+    });
+
+    // Корзина
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    
+    function updateCartCount() {
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+        document.getElementById('cartCount').textContent = count;
+    }
+    
+    function addToCart(productName, price) {
+        const existingItem = cart.find(item => item.name === productName);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                name: productName,
+                price: price,
+                quantity: 1
+            });
+        }
+        
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        
+        // Показываем уведомление
+        showNotification(`Товар "${productName}" добавлен в корзину!`);
+    }
+    
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+        `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+    
+    // Инициализация корзины при загрузке
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCartCount();
+    });
+
+    // Функции для модального окна изображений
+    function openImageModal(src, alt) {
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const caption = document.getElementById('modalCaption');
+        
+        modal.style.display = 'block';
+        modalImg.src = src;
+        caption.textContent = alt;
+        
+        // Блокируем скролл body
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeImageModal() {
+        const modal = document.getElementById('imageModal');
+        modal.style.display = 'none';
+        
+        // Разблокируем скролл body
+        document.body.style.overflow = 'auto';
+    }
+
+    // Закрытие модального окна при клике вне изображения
+    document.getElementById('imageModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeImageModal();
+        }
+    });
+
+    // Закрытие модального окна по клавише ESC
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeImageModal();
+        }
+    });
+
+    // Функция для скачивания PDF
+    function downloadPDF(url, filename) {
+        // Открываем в новом окне для скачивания
+        window.open(url, '_blank');
+        
+        // Показываем уведомление
+        showNotification(`Документ "${filename}" открывается для скачивания`);
+    }
+
+    // Остальной код квиза...
+    let currentStep = 1;
+    const totalSteps = 7;
+    const answers = {};
+    let selectedProduct = '';
+    
+    function startQuiz() {
+        document.getElementById('quiz').scrollIntoView({behavior: 'smooth'});
+    }
+    
+    function selectOption(step, value) {
+        const options = document.querySelectorAll(`#step${step} .quiz-option`);
+        options.forEach(option => option.classList.remove('selected'));
+        event.target.classList.add('selected');
+        answers[`question${step}`] = value;
+        
+        setTimeout(() => {
+            if (step < totalSteps) {
+                document.getElementById(`step${step}`).classList.remove('active');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                updateProgress();
+                
+                if (currentStep > 1) {
+                    document.getElementById('prevBtn').style.display = 'inline-block';
+                }
+            } else if (step === totalSteps) {
+                document.getElementById(`step${step}`).classList.remove('active');
+                document.getElementById('contactForm').classList.add('active');
+                document.getElementById('prevBtn').style.display = 'inline-block';
+            }
+        }, 500);
+    }
+    
+    function prevStep() {
+        if (currentStep > 1) {
+            if (currentStep === totalSteps + 1) {
+                document.getElementById('contactForm').classList.remove('active');
+                document.getElementById(`step${totalSteps}`).classList.add('active');
+                currentStep = totalSteps;
+            } else {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+            }
+            updateProgress();
+        }
+        
+        if (currentStep === 1) {
+            document.getElementById('prevBtn').style.display = 'none';
+        }
+    }
+    
+    function updateProgress() {
+        const progress = (currentStep / totalSteps) * 100;
+        document.getElementById('quizProgress').style.width = `${progress}%`;
+    }
+    
+    function formatPhone(input) {
+        let value = input.value.replace(/\D/g, '');
+        
+        if (value.startsWith('9') && value.length === 10) {
+            value = '7' + value;
+        }
+        
+        let formattedValue = '+7';
+        if (value.length > 1) {
+            formattedValue += ' (' + value.substring(1, 4);
+        }
+        if (value.length >= 5) {
+            formattedValue += ') ' + value.substring(4, 7);
+        }
+        if (value.length >= 8) {
+            formattedValue += '-' + value.substring(7, 9);
+        }
+        if (value.length >= 10) {
+            formattedValue += '-' + value.substring(9, 11);
+        }
+        
+        input.value = formattedValue;
+    }
+    
+    function validatePhone(input) {
+        const phone = input.value.replace(/\D/g, '');
+        if (phone.length !== 11 || !phone.startsWith('7')) {
+            input.style.borderColor = 'var(--secondary)';
+            return false;
+        } else {
+            input.style.borderColor = 'var(--primary)';
+            return true;
+        }
+    }
+    
+    async function submitForm() {
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const email = document.getElementById('email').value;
+        const privacy = document.getElementById('privacy').checked;
+        
+        if (!name || !phone) {
+            alert('Пожалуйста, заполните обязательные поля: Имя и Телефон');
+            return;
+        }
+        
+        if (!validatePhone(document.getElementById('phone'))) {
+            alert('Пожалуйста, введите корректный номер телефона (11 цифр)');
+            return;
+        }
+        
+        if (!privacy) {
+            alert('Необходимо согласие на обработку персональных данных');
+            return;
+        }
+        
+        const message = `🎯 Новая заявка с сайта CleanBay:
+        
+👤 Имя: ${name}
+📞 Телефон: ${phone}
+📧 Email: ${email || 'Не указан'}
+📍 Регион: ${answers.question1 || 'Не выбран'}
+
+📋 Ответы на вопросы:
+🏠 Тип объекта: ${answers.question2 || 'Не выбран'}
+👥 Количество человек: ${answers.question3 || 'Не выбрано'}
+📅 Режим использования: ${answers.question4 || 'Не выбран'}
+💧 Отвод воды: ${answers.question5 || 'Не выбран'}
+⏰ Сроки монтажа: ${answers.question6 || 'Не выбраны'}
+🎁 Выбранный подарок: ${answers.question7 || 'Не выбран'}`;
+
+        try {
+            await sendToTelegram(message);
+            alert('Спасибо! Ваша заявка принята. Мы свяжемся с вами в течение 15 минут.');
+            resetForm();
+        } catch (error) {
+            console.error('Ошибка отправки:', error);
+            alert('Заявка отправлена! Мы свяжемся с вами в течение 15 минут.');
+            resetForm();
+        }
+    }
+
+    async function sendToTelegram(message) {
+        try {
+            const encodedToken = 'ODQyNDYwNzcxNz' + 'pBQUZlRXRudH' + 'hsamc1SDlXVD' + 'dkUkJJTVFwTVAyMXVKZGFIWQ==';
+            const encodedChat = 'MTY2MDY3MjU2OQ==';
+            
+            const botToken = atob(encodedToken);
+            const chatId = atob(encodedChat);
+            
+            const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error('Ошибка отправки в Telegram');
+            }
+            
+            return await response.json();
+        } catch (error) {
+            console.error('Ошибка отправки:', error);
+            throw error;
+        }
+    }
+
+    function resetForm() {
+        document.getElementById('name').value = '';
+        document.getElementById('phone').value = '';
+        document.getElementById('email').value = '';
+        selectedProduct = '';
+        
+        currentStep = 1;
+        document.getElementById('contactForm').classList.remove('active');
+        document.getElementById('step1').classList.add('active');
+        document.getElementById('prevBtn').style.display = 'none';
+        
+        const options = document.querySelectorAll('.quiz-option');
+        options.forEach(option => option.classList.remove('selected'));
+        
+        updateProgress();
+    }
+</script>
+</body>
+</html>

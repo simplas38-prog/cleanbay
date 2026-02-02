@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanBay | Каталог септиков для Иркутской области и Бурятии</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2A9D8F;
+            --primary-dark: #1D7874;
+            --secondary: #E76F51;
+            --accent: #E9C46A;
+            --dark: #264653;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --border: #E0E0E0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            font-weight: 400;
+            padding-top: 80px; /* Добавляем отступ для фиксированной шапки */
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            height: 80px; /* Фиксированная высота шапки */
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .phone {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .cart-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .cart-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            background: rgba(42, 157, 143, 0.1);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            z-index: 999;
+            padding: 1rem 0;
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 1rem 2rem;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav a:hover {
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%);
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.03"><polygon fill="white" points="0,1000 1000,0 1000,1000"/></svg>');
+        }
+        
+        .hero-content {
+            position: relative;
+            color: white;
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--secondary);
+            color: white;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 111, 81, 0.3);
+            text-align: center;
+            min-width: 200px;
+            flex: 1;
+            max-width: 280px;
+        }
+        
+        .btn:hover {
+            background: #D45A3C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 111, 81, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        
+        /* Catalog Section */
+        .catalog {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            letter-spacing: -1px;
+        }
+        
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Main Category Navigation */
+        .main-category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .main-category-btn {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+        
+        .main-category-btn.active,
+        .main-category-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Sub Category Navigation */
+        .sub-category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .sub-category-btn {
+            padding: 10px 18px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        
+        .sub-category-btn.active,
+        .sub-category-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .product-card.hidden {
+            display: none;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            background: var(--light);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image img {
+            width: auto;
+            height: 100%;
+            object-fit: contain;
+            max-width: 100%;
+            padding: 10px;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--secondary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .product-description {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-features li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .price-note {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-sku {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            font-family: monospace;
+        }
+        
+        /* Category Sections */
+        .category-section {
+            margin-bottom: 4rem;
+        }
+        
+        .category-title {
+            font-size: 1.6rem;
+            margin: 2rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+            color: var(--dark);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .legal-info {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 1rem;
+            line-height: 1.4;
+        }
+        
+        /* Utility Classes */
+        .text-accent { color: var(--accent); }
+        .text-primary { color: var(--primary); }
+        .text-secondary { color: var(--secondary); }
+        
+        /* Медиа-запросы для мобильных устройств */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px; /* Уменьшаем отступ для мобильных */
+            }
+            
+            header {
+                height: 70px;
+                padding: 0.8rem 0;
+            }
+            
+            .hero {
+                min-height: 30vh;
+            }
+            
+            .hero h1 { 
+                font-size: 2rem; 
+                margin-bottom: 1rem;
+            }
+            
+            .hero p { 
+                font-size: 1rem; 
+                margin-bottom: 1.5rem;
+            }
+            
+            .section-header h2 { 
+                font-size: 1.8rem; 
+            }
+            
+            .btn-group { 
+                flex-direction: column; 
+                gap: 1rem;
+                width: 100%;
+            }
+            
+            .btn {
+                padding: 14px 25px;
+                font-size: 0.95rem;
+                min-width: 100%; /* На мобильных кнопки занимают всю ширину */
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            /* Скрываем обычную навигацию на мобильных */
+            nav { 
+                display: none; 
+            }
+            
+            /* Показываем кнопку меню на мобильных */
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-right { 
+                gap: 0.8rem; 
+            }
+            
+            .phone { 
+                font-size: 0.85rem; 
+            }
+            
+            .cart-btn span { 
+                display: none; 
+            }
+            
+            .cart-btn { 
+                padding: 8px 10px; 
+            }
+            
+            .footer-links { 
+                flex-direction: column; 
+                gap: 0.8rem; 
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .product-card {
+                margin-bottom: 1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-category-nav, .sub-category-nav { 
+                flex-direction: column; 
+                align-items: center; 
+            }
+            
+            .main-category-btn, .sub-category-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .sub-category-nav {
+                overflow-x: visible;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { 
+                font-size: 1.8rem; 
+            }
+            
+            .hero p { 
+                font-size: 0.95rem; 
+            }
+            
+            .section-header h2 { 
+                font-size: 1.6rem; 
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .phone {
+                font-size: 0.8rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Clean<span>Bay</span></div>
+            
+            <!-- Обычная навигация для десктопа -->
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/catalog" style="color: var(--primary); background: rgba(42, 157, 143, 0.1);">Каталог</a>
+                <a href="/faq">Вопросы</a>
+                <a href="/#quiz">Расчет</a>
+            </nav>
+            
+            <div class="header-right">
+                <div class="phone">+7 (933) 190-19-82</div>
+                <a href="/cart" class="cart-btn">
+                    🛒 <span>Корзина</span>
+                    <div class="cart-count" id="cartCount">0</div>
+                </a>
+                <!-- Кнопка мобильного меню -->
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+        
+        <!-- Мобильная навигация -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="/" onclick="toggleMobileMenu()">Главная</a>
+            <a href="/catalog" onclick="toggleMobileMenu()" style="color: var(--primary); background: rgba(42, 157, 143, 0.1);">Каталог</a>
+            <a href="/faq" onclick="toggleMobileMenu()">Вопросы</a>
+            <a href="/#quiz" onclick="toggleMobileMenu()">Расчет</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Каталог <span class="text-accent">септиков</span> Биопорт</h1>
+                <p>Профессиональные решения для загородной канализации. Подберите идеальный септик для вашего дома в Иркутской области и Бурятии.</p>
+                <div class="btn-group">
+                    <button class="btn" onclick="document.getElementById('catalog-main').scrollIntoView({behavior: 'smooth'})">
+                        📦 Смотреть каталог
+                    </button>
+                    <button class="btn btn-outline" onclick="window.location.href='/#quiz'">
+                        🚀 Подобрать септик
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog" id="catalog-main">
+        <div class="container">
+            <div class="section-header">
+                <h2>Наши <span class="text-primary">решения</span></h2>
+                <p>Подберем оптимальный септик для вашего дома и участка</p>
+            </div>
+
+            <!-- Main Category Navigation -->
+            <div class="main-category-nav">
+                <button class="main-category-btn active" onclick="filterMainCategory('house')">Для частного дома</button>
+            </div>
+
+            <!-- Sub Category Navigation -->
+            <div class="sub-category-nav">
+                <button class="sub-category-btn active" onclick="filterSubCategory('all')">Все товары</button>
+                <button class="sub-category-btn" onclick="filterSubCategory('septic')">Септики</button>
+                <button class="sub-category-btn" onclick="filterSubCategory('dacha')">Септики для дачи</button>
+                <button class="sub-category-btn" onclick="filterSubCategory('station')">Станции очистки</button>
+                <button class="sub-category-btn" onclick="filterSubCategory('cesspool')">Кессоны для скважин</button>
+                <button class="sub-category-btn" onclick="filterSubCategory('well')">Колодцы</button>
+                <button class="sub-category-btn" onclick="filterSubCategory('shower')">Бак для душа</button>
+                <button class="sub-category-btn" onclick="filterSubCategory('pontoon')">Понтоны</button>
+                <button class="sub-category-btn" onclick="filterSubCategory('coupling')">Муфты</button>
+            </div>
+            
+            <!-- Септики для частного дома -->
+            <div class="category-section" data-main-category="house">
+                
+                <!-- Септики -->
+                <div class="products-section" data-sub-category="septic">
+                    <h3 class="category-title">Септики</h3>
+                    
+                    <!-- Септики для низких грунтовых вод -->
+                    <h4 style="font-size: 1.4rem; margin: 2rem 0 1rem; color: var(--primary);">Для низких грунтовых вод</h4>
+                    <div class="products-grid">
+                        <!-- Септик Биопорт 1.5 -->
+                        <div class="product-card" data-price="72900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/1/d/5/1d51e6400c75cd04d0b2577273bc1b6b/-/resize/600/f.png" alt="Септик Биопорт 1.5">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПС15</div>
+                                <h3 class="product-title">Септик Биопорт 1.5</h3>
+                                <p class="product-description">Рассчитан на 2-3 человека</p>
+                                <ul class="product-features">
+                                    <li>✅ Для низких грунтовых вод</li>
+                                    <li>👥 2-3 человека</li>
+                                    <li>⚡ Энергонезависимый</li>
+                                    <li>🔄 Степень очистки: 98%</li>
+                                </ul>
+                                <div class="product-price">72 900 ₽</div>
+                                <p class="price-note">Базовая комплектация</p>
+                                <button class="btn" onclick="addToCart('Септик Биопорт 1.5', 72900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Септик Биопорт 2.5 -->
+                        <div class="product-card" data-price="89900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/0/8/8/088d7749ede2bb5be3224b03c080e1f0/-/resize/600/f.png" alt="Септик Биопорт 2.5">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПС25</div>
+                                <h3 class="product-title">Септик Биопорт 2.5</h3>
+                                <p class="product-description">Рассчитан на 4-5 человек</p>
+                                <ul class="product-features">
+                                    <li>✅ Для низких грунтовых вод</li>
+                                    <li>👥 4-5 человек</li>
+                                    <li>⚡ Энергонезависимый</li>
+                                    <li>🔄 Степень очистки: 98%</li>
+                                </ul>
+                                <div class="product-price">89 900 ₽</div>
+                                <p class="price-note">Базовая комплектация</p>
+                                <button class="btn" onclick="addToCart('Септик Биопорт 2.5', 89900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Септик Биопорт 3 -->
+                        <div class="product-card" data-price="99900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/6/3/8/6383942a1733d29262897bb2bf61ebc5/-/resize/600/f.png" alt="Септик Биопорт 3">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПС3</div>
+                                <h3 class="product-title">Септик Биопорт 3</h3>
+                                <p class="product-description">Рассчитан на 5-6 человек</p>
+                                <ul class="product-features">
+                                    <li>✅ Для низких грунтовых вод</li>
+                                    <li>👥 5-6 человек</li>
+                                    <li>⚡ Энергонезависимый</li>
+                                    <li>🔄 Степень очистки: 98%</li>
+                                </ul>
+                                <div class="product-price">99 900 ₽</div>
+                                <p class="price-note">Базовая комплектация</p>
+                                <button class="btn" onclick="addToCart('Септик Биопорт 3', 99900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Септик Биопорт 4 -->
+                        <div class="product-card" data-price="119900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/d/2/1/d214a636aff58a47be3c2c04f341c3ab/-/resize/600/f.png" alt="Септик Биопорт 4">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПС4</div>
+                                <h3 class="product-title">Септик Биопорт 4</h3>
+                                <p class="product-description">Рассчитан на 7-8 человек</p>
+                                <ul class="product-features">
+                                    <li>✅ Для низких грунтовых вод</li>
+                                    <li>👥 7-8 человек</li>
+                                    <li>⚡ Энергонезависимый</li>
+                                    <li>🔄 Степень очистки: 98%</li>
+                                </ul>
+                                <div class="product-price">119 900 ₽</div>
+                                <p class="price-note">Базовая комплектация</p>
+                                <button class="btn" onclick="addToCart('Септик Биопорт 4', 119900)">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Септики для высоких грунтовых вод -->
+                    <h4 style="font-size: 1.4rem; margin: 3rem 0 1rem; color: var(--primary);">Для высоких грунтовых вод</h4>
+                    <div class="products-grid">
+                        <!-- Септик Биопорт 1.5Н -->
+                        <div class="product-card" data-price="79900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/c/5/2/c525d7b8e3857a3931e698c54bbcd541/-/resize/600/f.png" alt="Септик Биопорт 1.5Н">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПС15Н</div>
+                                <h3 class="product-title">Септик Биопорт 1.5Н</h3>
+                                <p class="product-description">Рассчитан на 2-3 человека</p>
+                                <ul class="product-features">
+                                    <li>🌊 Для высоких грунтовых вод</li>
+                                    <li>👥 2-3 человека</li>
+                                    <li>⚡ Энергонезависимый</li>
+                                    <li>🔄 Степень очистки: 98%</li>
+                                </ul>
+                                <div class="product-price">79 900 ₽</div>
+                                <p class="price-note">С защитой от всплытия</p>
+                                <button class="btn" onclick="addToCart('Септик Биопорт 1.5Н', 79900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Септик Биопорт 2.5Н -->
+                        <div class="product-card" data-price="97900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/6/8/7/6877624327f5860389d5ebd598f6998c/-/resize/600/f.png" alt="Септик Биопорт 2.5Н">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПС25Н</div>
+                                <h3 class="product-title">Септик Биопорт 2.5Н</h3>
+                                <p class="product-description">Рассчитан на 4-5 человек</p>
+                                <ul class="product-features">
+                                    <li>🌊 Для высоких грунтовых вод</li>
+                                    <li>👥 4-5 человек</li>
+                                    <li>⚡ Энергонезависимый</li>
+                                    <li>🔄 Степень очистки: 98%</li>
+                                </ul>
+                                <div class="product-price">97 900 ₽</div>
+                                <p class="price-note">С защитой от всплытия</p>
+                                <button class="btn" onclick="addToCart('Септик Биопорт 2.5Н', 97900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Септик Биопорт 3Н -->
+                        <div class="product-card" data-price="109900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/8/6/6/866d956acd56c08fc1760dd41aca03ef/-/resize/600/f.png" alt="Септик Биопорт 3Н">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПС3Н</div>
+                                <h3 class="product-title">Септик Биопорт 3Н</h3>
+                                <p class="product-description">Рассчитан на 5-6 человек</p>
+                                <ul class="product-features">
+                                    <li>🌊 Для высоких грунтовых вод</li>
+                                    <li>👥 5-6 человек</li>
+                                    <li>⚡ Энергонезависимый</li>
+                                    <li>🔄 Степень очистки: 98%</li>
+                                </ul>
+                                <div class="product-price">109 900 ₽</div>
+                                <p class="price-note">С защитой от всплытия</p>
+                                <button class="btn" onclick="addToCart('Септик Биопорт 3Н', 109900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Септик Биопорт 4Н -->
+                        <div class="product-card" data-price="125900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/a/c/e/acebc66e22234ae81eccf47d2824533e/-/resize/600/f.png" alt="Септик Биопорт 4Н">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПС4Н</div>
+                                <h3 class="product-title">Септик Биопорт 4Н</h3>
+                                <p class="product-description">Рассчитан на 7-8 человек</p>
+                                <ul class="product-features">
+                                    <li>🌊 Для высоких грунтовых вод</li>
+                                    <li>👥 7-8 человек</li>
+                                    <li>⚡ Энергонезависимый</li>
+                                    <li>🔄 Степень очистки: 98%</li>
+                                </ul>
+                                <div class="product-price">125 900 ₽</div>
+                                <p class="price-note">С защитой от всплытия</p>
+                                <button class="btn" onclick="addToCart('Септик Биопорт 4Н', 125900)">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Накопительные септики -->
+                    <h4 style="font-size: 1.4rem; margin: 3rem 0 1rem; color: var(--primary);">Накопительные септики</h4>
+                    <div class="products-grid">
+                        <!-- Накопительный септик 2.5 -->
+                        <div class="product-card" data-price="72900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/2/6/5/26564a93e21fd23fa5d8b2c12695819c/-/resize/600/f.png" alt="Накопительный септик 2.5">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПНС2502</div>
+                                <h3 class="product-title">Накопительный септик 2.5</h3>
+                                <p class="product-description">Альтернатива выгребной яме. Требует регулярной откачки.</p>
+                                <ul class="product-features">
+                                    <li>📦 Накопительный</li>
+                                    <li>👥 Для 4-5 человек</li>
+                                    <li>🔄 Требует откачки</li>
+                                    <li>💰 Экономичный вариант</li>
+                                </ul>
+                                <div class="product-price">72 900 ₽</div>
+                                <p class="price-note">Объем 2500 литров</p>
+                                <button class="btn" onclick="addToCart('Накопительный септик 2.5', 72900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Накопительный септик 1.5 -->
+                        <div class="product-card" data-price="55900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/6/0/7/60703625bbc6e667d0fa24c7c710e987/-/resize/600/f.png" alt="Накопительный септик 1.5">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПНС1502</div>
+                                <h3 class="product-title">Накопительный септик 1.5</h3>
+                                <p class="product-description">Альтернатива выгребной яме. Требует регулярной откачки.</p>
+                                <ul class="product-features">
+                                    <li>📦 Накопительный</li>
+                                    <li>👥 Для 2-3 человек</li>
+                                    <li>🔄 Требует откачки</li>
+                                    <li>💰 Экономичный вариант</li>
+                                </ul>
+                                <div class="product-price">55 900 ₽</div>
+                                <p class="price-note">Объем 1500 литров</p>
+                                <button class="btn" onclick="addToCart('Накопительный септик 1.5', 55900)">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Септики для дачи -->
+                <div class="products-section" data-sub-category="dacha">
+                    <h3 class="category-title">Септики для дачи</h3>
+                    <div class="intro-text" style="background: var(--light); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--primary);">
+                        <p>Сегодня беззаботный отдых на даче невозможен без обустройства системы канализации. Мало кому уже хочется посещать серенький домик на самой границе участка.</p>
+                        <p style="margin-top: 1rem;">Септики для дачи Биопорт выпускаются в двух вариантах на семью из 2х или 4х человек. Септики рассчитаны на периодическое использование и не требуют постоянного ухода, добавления бактерий или сервисного обслуживания. Септики сделаны из сверхпрочного полиэтилена с необходимыми ребрами жесткости, благодаря чему они будут служить вам несколько десятков лет.</p>
+                    </div>
+                    
+                    <div class="products-grid">
+                        <!-- Септик "Дачник 800" -->
+                        <div class="product-card" data-price="33900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/6/f/5/6f5ba122d24cc58c7367ec61e6a17741/-/resize/600/f.png" alt="Септик Дачник 800">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">Септик "Дачник 800"</h3>
+                                <p class="product-description">Септик Биопорт "Дачник" предназначен для использования в летний период и рассчитан на четырех постоянных пользователей.</p>
+                                <ul class="product-features">
+                                    <li>🏡 Для дачи</li>
+                                    <li>👥 До 4 человек</li>
+                                    <li>⚡ Энергонезависимый</li>
+                                    <li>🌿 Экологичный</li>
+                                </ul>
+                                <div class="product-price">33 900 ₽</div>
+                                <p class="price-note">Идеально для сезонного использования</p>
+                                <button class="btn" onclick="addToCart('Септик Дачник 800', 33900)">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Станции очистки -->
+                <div class="products-section" data-sub-category="station">
+                    <h3 class="category-title">Станции биологической очистки</h3>
+                    <div class="intro-text" style="background: var(--light); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--primary);">
+                        <p>Станция биологической очистки хозяйственно-бытовых сточных вод Биопорт используется для устройства автономной канализации на загородных участках с сезонным или постоянным проживанием. Выпускается в двух вариантах – для низких и высоких грунтовых вод.</p>
+                    </div>
+                    
+                    <div class="products-grid">
+                        <!-- Станция Биопорт 1.5 -->
+                        <div class="product-card" data-price="119900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/a/1/3/a13b0ed758a8d515f653ea8a0b8209ad/-/resize/600/f.png" alt="Станция Биопорт 1.5">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПСТ15</div>
+                                <h3 class="product-title">Станция Биопорт 1.5</h3>
+                                <p class="product-description">Для низкого уровня вод. Рассчитана на 3-4 человека</p>
+                                <ul class="product-features">
+                                    <li>🔬 Биологическая очистка</li>
+                                    <li>👥 3-4 человека</li>
+                                    <li>⚡ Энергозависимая</li>
+                                    <li>💧 Высокая степень очистки</li>
+                                </ul>
+                                <div class="product-price">119 900 ₽</div>
+                                <p class="price-note">Для постоянного проживания</p>
+                                <button class="btn" onclick="addToCart('Станция Биопорт 1.5', 119900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Станция Биопорт 1.5Н -->
+                        <div class="product-card" data-price="127900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/d/f/0/df0c596172c92258895d6a2a7dccc355/-/resize/600/f.png" alt="Станция Биопорт 1.5Н">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПСТ15Н</div>
+                                <h3 class="product-title">Станция Биопорт 1.5Н</h3>
+                                <p class="product-description">Для высокого уровня вод. Рассчитана на 3-4 человека</p>
+                                <ul class="product-features">
+                                    <li>🔬 Биологическая очистка</li>
+                                    <li>👥 3-4 человека</li>
+                                    <li>⚡ Энергозависимая</li>
+                                    <li>💧 Высокая степень очистки</li>
+                                </ul>
+                                <div class="product-price">127 900 ₽</div>
+                                <p class="price-note">Для высоких грунтовых вод</p>
+                                <button class="btn" onclick="addToCart('Станция Биопорт 1.5Н', 127900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Станция Биопорт 2.5 -->
+                        <div class="product-card" data-price="149900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/f/b/a/fbaeb5453ba9805aaf32aa89ea669aad/-/resize/600/f.png" alt="Станция Биопорт 2.5">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПСТ25</div>
+                                <h3 class="product-title">Станция Биопорт 2.5</h3>
+                                <p class="product-description">Для низкого уровня вод. Рассчитана на 6 человек</p>
+                                <ul class="product-features">
+                                    <li>🔬 Биологическая очистка</li>
+                                    <li>👥 6 человек</li>
+                                    <li>⚡ Энергозависимая</li>
+                                    <li>💧 Высокая степень очистки</li>
+                                </ul>
+                                <div class="product-price">149 900 ₽</div>
+                                <p class="price-note">Для большой семьи</p>
+                                <button class="btn" onclick="addToCart('Станция Биопорт 2.5', 149900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Станция Биопорт 2.5Н -->
+                        <div class="product-card" data-price="157900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/6/7/d/67d7988c4c8ea560b2b14bffb76f9575/-/resize/600/f.png" alt="Станция Биопорт 2.5Н">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПСТ25Н</div>
+                                <h3 class="product-title">Станция Биопорт 2.5Н</h3>
+                                <p class="product-description">Для высокого уровня вод. Рассчитана на 6 человек</p>
+                                <ul class="product-features">
+                                    <li>🔬 Биологическая очистка</li>
+                                    <li>👥 6 человек</li>
+                                    <li>⚡ Энергозависимая</li>
+                                    <li>💧 Высокая степень очистки</li>
+                                </ul>
+                                <div class="product-price">157 900 ₽</div>
+                                <p class="price-note">Для высоких грунтовых вод</p>
+                                <button class="btn" onclick="addToCart('Станция Биопорт 2.5Н', 157900)">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кессоны для скважин -->
+                <div class="products-section" data-sub-category="cesspool">
+                    <h3 class="category-title">Кессоны для скважин</h3>
+                    <div class="intro-text" style="background: var(--light); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--primary);">
+                        <p>Кессон - это емкость, позволяющая защитить скважину на вашем участке от замывания и промерзания, а также обслуживания в зимний период. Пластиковый кессон изготавливается из высокопрочного полиэтилена, конструкция усилена ребрами жесткости.</p>
+                    </div>
+                    
+                    <div class="products-grid">
+                        <!-- Кессон большой -->
+                        <div class="product-card" data-price="78900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/6/2/4/624d60f3b0e47c4365ed5eee27daa77a/-/resize/600/f.png" alt="Кессон большой">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПКБ</div>
+                                <h3 class="product-title">Кессон большой</h3>
+                                <p class="product-description">Для скважин с дополнительным оборудованием</p>
+                                <ul class="product-features">
+                                    <li>🛡️ Защита скважины</li>
+                                    <li>❄️ От промерзания</li>
+                                    <li>🔧 Для оборудования</li>
+                                    <li>🏠 Долговечный</li>
+                                </ul>
+                                <div class="product-price">78 900 ₽</div>
+                                <p class="price-note">Серия Б (1450мм)</p>
+                                <button class="btn" onclick="addToCart('Кессон большой', 78900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Кессон средний -->
+                        <div class="product-card" data-price="66900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/3/0/6/306edf0879131e382669b6b177771b5d/-/resize/600/f.png" alt="Кессон средний">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПКС</div>
+                                <h3 class="product-title">Кессон средний</h3>
+                                <p class="product-description">Для скважин и проходных колодцев</p>
+                                <ul class="product-features">
+                                    <li>🛡️ Защита скважины</li>
+                                    <li>❄️ От промерзания</li>
+                                    <li>🔧 Универсальный</li>
+                                    <li>🏠 Долговечный</li>
+                                </ul>
+                                <div class="product-price">66 900 ₽</div>
+                                <p class="price-note">Серия А (1050мм)</p>
+                                <button class="btn" onclick="addToCart('Кессон средний', 66900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Дополнительная горловина для кессона -->
+                        <div class="product-card" data-price="7900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/c/b/8/cb86b567af885de4b73697f4d5d36743/-/resize/600/f.jpeg" alt="Дополнительная горловина">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПДГ01</div>
+                                <h3 class="product-title">Дополнительная горловина</h3>
+                                <p class="product-description">Для увеличения рабочей высоты изделий</p>
+                                <ul class="product-features">
+                                    <li>📏 Увеличение высоты</li>
+                                    <li>🔧 Универсальная</li>
+                                    <li>🔄 Для всех изделий</li>
+                                    <li>🏠 Долговечная</li>
+                                </ul>
+                                <div class="product-price">7 900 ₽</div>
+                                <p class="price-note">Для кессонов и колодцев</p>
+                                <button class="btn" onclick="addToCart('Дополнительная горловина', 7900)">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Колодцы -->
+                <div class="products-section" data-sub-category="well">
+                    <h3 class="category-title">Дренажные колодцы</h3>
+                    <div class="intro-text" style="background: var(--light); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--primary);">
+                        <p>Дренажный колодец Биопорт - это полиэтиленовая емкость без дна. Она предназначена для окончательной очистки воды, которая прошла предварительную фильтрацию в септике, и организации дренажа на участках.</p>
+                    </div>
+                    
+                    <div class="products-grid">
+                        <!-- Дренажный колодец К-800 -->
+                        <div class="product-card" data-price="33900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/6/d/2/6d239877efef02d7e40b6cf994c1042b/-/resize/600/f.png" alt="Дренажный колодец К-800">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПДКК800</div>
+                                <h3 class="product-title">Дренажный колодец К-800</h3>
+                                <p class="product-description">Предназначен для отведения ливневых вод и доочистки сточных вод</p>
+                                <ul class="product-features">
+                                    <li>💧 Отведение вод</li>
+                                    <li>🌊 Ливневые стоки</li>
+                                    <li>🔄 Доочистка</li>
+                                    <li>🏠 Долговечный</li>
+                                </ul>
+                                <div class="product-price">33 900 ₽</div>
+                                <p class="price-note">Базовый вариант</p>
+                                <button class="btn" onclick="addToCart('Дренажный колодец К-800', 33900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Дренажный колодец К1 -->
+                        <div class="product-card" data-price="43900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/6/1/8/6189f3c8edfdd07d5d82dcdfa2cef310/-/resize/600/f.jpeg" alt="Дренажный колодец К1">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПДКК101</div>
+                                <h3 class="product-title">Дренажный колодец К1</h3>
+                                <p class="product-description">Предназначен для отведения ливневых вод и доочистки сточных вод</p>
+                                <ul class="product-features">
+                                    <li>💧 Отведение вод</li>
+                                    <li>🌊 Ливневые стоки</li>
+                                    <li>🔄 Доочистка</li>
+                                    <li>🏠 Долговечный</li>
+                                </ul>
+                                <div class="product-price">43 900 ₽</div>
+                                <p class="price-note">Стандартный размер</p>
+                                <button class="btn" onclick="addToCart('Дренажный колодец К1', 43900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Дренажный колодец К2 -->
+                        <div class="product-card" data-price="53900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/6/1/8/6189f3c8edfdd07d5d82dcdfa2cef310/-/resize/600/f.jpeg" alt="Дренажный колодец К2">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПДКК201</div>
+                                <h3 class="product-title">Дренажный колодец К2</h3>
+                                <p class="product-description">Предназначен для отведения ливневых вод и доочистки сточных вод</p>
+                                <ul class="product-features">
+                                    <li>💧 Отведение вод</li>
+                                    <li>🌊 Ливневые стоки</li>
+                                    <li>🔄 Доочистка</li>
+                                    <li>🏠 Долговечный</li>
+                                </ul>
+                                <div class="product-price">53 900 ₽</div>
+                                <p class="price-note">Увеличенный объем</p>
+                                <button class="btn" onclick="addToCart('Дренажный колодец К2', 53900)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Дренажный тоннель -->
+                        <div class="product-card" data-price="14700">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/a/7/5/a75e0e1bb78e2c62bd64e58d18ff5651/-/resize/600/f.png" alt="Дренажный тоннель">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-sku">Артикул: БПДТ01</div>
+                                <h3 class="product-title">Дренажный тоннель</h3>
+                                <p class="product-description">Необходим для формирования поля поглощения очищенных сточных вод</p>
+                                <ul class="product-features">
+                                    <li>🌊 Поле поглощения</li>
+                                    <li>💧 Для очищенных вод</li>
+                                    <li>🔄 Эффективный</li>
+                                    <li>🏠 Долговечный</li>
+                                </ul>
+                                <div class="product-price">14 700 ₽</div>
+                                <p class="price-note">Для дренажных систем</p>
+                                <button class="btn" onclick="addToCart('Дренажный тоннель', 14700)">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Бак для душа -->
+                <div class="products-section" data-sub-category="shower">
+                    <h3 class="category-title">Бак для душа</h3>
+                    <div class="products-grid">
+                        <!-- Бак для душа -->
+                        <div class="product-card" data-price="7900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/3/6/0/36098b0a3955d324be22ca37f68d0fe2.jpeg" alt="Бак для душа">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">Бак для душа</h3>
+                                <p class="product-description">Бак для уличного душа Биопорт прост, удобен и крайне необходим на даче и в загородном доме</p>
+                                <ul class="product-features">
+                                    <li>🚿 Для душа</li>
+                                    <li>💧 Объем 225 л</li>
+                                    <li>☀️ С подогревом</li>
+                                    <li>🏠 Для дачи</li>
+                                </ul>
+                                <div class="product-price">7 900 ₽</div>
+                                <p class="price-note">Артикул: БПБД01</p>
+                                <button class="btn" onclick="addToCart('Бак для душа', 7900)">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Понтоны -->
+                <div class="products-section" data-sub-category="pontoon">
+                    <h3 class="category-title">Пластиковые понтоны</h3>
+                    <div class="intro-text" style="background: var(--light); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--primary);">
+                        <p>Пластиковые понтоны - это универсальное средство для организации комфортного пространства на берегу реки или озера. С помощью понтонов можно не только смонтировать причал для лодки или катера, но и создать оригинальную зону отдыха на воде.</p>
+                    </div>
+                    
+                    <div class="products-grid">
+                        <!-- Понтон -->
+                        <div class="product-card" data-price="9900">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/6/c/3/6c3561a27ab04d20c66496fc57c35e14.png" alt="Понтон">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">Понтон</h3>
+                                <p class="product-description">Универсальное средство для организации комфортного пространства на воде</p>
+                                <ul class="product-features">
+                                    <li>🏖️ Для отдыха</li>
+                                    <li>🛥️ Причалы</li>
+                                    <li>🌊 На воде</li>
+                                    <li>🔧 Прочный</li>
+                                </ul>
+                                <div class="product-price">9 900 ₽</div>
+                                <p class="price-note">Артикул: БПП01</p>
+                                <button class="btn" onclick="addToCart('Понтон', 9900)">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Муфты -->
+                <div class="products-section" data-sub-category="coupling">
+                    <h3 class="category-title">Муфты (гермовводы)</h3>
+                    <div class="intro-text" style="background: var(--light); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--primary);">
+                        <p>Муфты предназначены для герметизации соединений труб любого диаметра со стенами и перегородками. Всегда в наличии.</p>
+                    </div>
+                    
+                    <div class="products-grid">
+                        <!-- Муфта 16/25 -->
+                        <div class="product-card" data-price="1800">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/8/c/d/8cd1eff6b491daa075b4e3ec776d84fa.jpeg" alt="Муфта 16/25">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">Муфта 16/25</h3>
+                                <p class="product-description">Герметизация соединений труб</p>
+                                <ul class="product-features">
+                                    <li>🔧 Герметизация</li>
+                                    <li>📏 16/25 мм</li>
+                                    <li>🔄 Универсальная</li>
+                                    <li>🏠 Для труб</li>
+                                </ul>
+                                <div class="product-price">1 800 ₽</div>
+                                <p class="price-note">Внутренний диаметр 16/25 мм</p>
+                                <button class="btn" onclick="addToCart('Муфта 16/25', 1800)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Муфта 32/40 -->
+                        <div class="product-card" data-price="2040">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/3/0/f/30f3868ac9668fd201b9ea5ce02dea3b.jpeg" alt="Муфта 32/40">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">Муфта 32/40</h3>
+                                <p class="product-description">Герметизация соединений труб</p>
+                                <ul class="product-features">
+                                    <li>🔧 Герметизация</li>
+                                    <li>📏 32/40 мм</li>
+                                    <li>🔄 Универсальная</li>
+                                    <li>🏠 Для труб</li>
+                                </ul>
+                                <div class="product-price">2 040 ₽</div>
+                                <p class="price-note">Внутренний диаметр 32/40 мм</p>
+                                <button class="btn" onclick="addToCart('Муфта 32/40', 2040)">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Муфта 50/57 -->
+                        <div class="product-card" data-price="2580">
+                            <div class="product-image">
+                                <img src="https://m-files.cdn1.cc/lpfile/1/f/6/1f6501377ecd83eb6df663f7c5cab249.jpeg" alt="Муфта 50/57">
+                            </div>
+                            <div class="product-content">
+                                <h3 class="product-title">Муфта 50/57</h3>
+                                <p class="product-description">Герметизация соединений труб</p>
+                                <ul class="product-features">
+                                    <li>🔧 Герметизация</li>
+                                    <li>📏 50/57 мм</li>
+                                    <li>🔄 Универсальная</li>
+                                    <li>🏠 Для труб</li>
+                                </ul>
+                                <div class="product-price">2 580 ₽</div>
+                                <p class="price-note">Внутренний диаметр 50/57 мм</p>
+                                <button class="btn" onclick="addToCart('Муфта 50/57', 2580)">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Почему выбирают <span class="text-primary">CleanBay</span></h2>
+                <p>Мы обеспечиваем надежность и комфорт для вашего дома</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Быстрая доставка</h3>
+                    <p>Доставим оборудование в любую точку Иркутской области и Бурятии за 1-2 дня</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Монтаж за 1 день</h3>
+                    <p>Профессиональная установка под ключ всего за один рабочий день</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Гарантия 5 лет</h3>
+                    <p>Расширенная гарантия на оборудование и монтажные работы</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Для Сибирского региона</h3>
+                    <p>Учитываем особенности грунтов и климата Иркутской области и Бурятии</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CleanBay</h3>
+                    <p>Септики для Иркутской области и Республики Бурятия. Надежные решения для вашего комфорта.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📞 +7 (933) 190-19-82</p>
+                    <p>📧 info@cleanbay.ru</p>
+                    <p>📍 Иркутская обл. пос.Молодёжный 1/1А</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Режим работы</h3>
+                    <p>Пн-Пт: 9:00 - 18:00</p>
+                    <p>Сб: 10:00 - 16:00</p>
+                    <p>Вс: выходной</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links">
+                <a href="/confidentiality">Политика конфиденциальности</a>
+                </div>
+                
+                <p>ИП Осипов Андрей Сергеевич | ИНН: 380117126847</p>
+                
+                <div class="legal-info">
+                    Сайт носит информационный характер и ни при каких условиях не является публичной офертой, определяемой положениями Статьи 437(2) ГК РФ.
+                </div>
+                
+                <p style="margin-top: 1rem;">© 2024 CleanBay. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Корзина
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalCount;
+        }
+        
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // Показываем уведомление
+            showNotification(`Товар "${name}" добавлен в корзину!`);
+        }
+        
+        function showNotification(message) {
+            // Создаем элемент уведомления
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: var(--primary);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+                font-weight: 500;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Анимация появления
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Автоматическое скрытие через 3 секунды
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Мобильное меню
+        function toggleMobileMenu() {
+            const mobileNav = document.getElementById('mobileNav');
+            mobileNav.classList.toggle('active');
+        }
+        
+        // Фильтрация по подкатегориям
+        function filterSubCategory(category) {
+            // Обновляем активные кнопки
+            document.querySelectorAll('.sub-category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Показываем/скрываем товары
+            const allProducts = document.querySelectorAll('.products-section');
+            
+            if (category === 'all') {
+                allProducts.forEach(section => {
+                    section.style.display = 'block';
+                });
+            } else {
+                allProducts.forEach(section => {
+                    if (section.getAttribute('data-sub-category') === category) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Прокручиваем к началу каталога
+            document.getElementById('catalog-main').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        
+        // Фильтрация по основной категории (заглушка для будущего расширения)
+        function filterMainCategory(category) {
+            document.querySelectorAll('.main-category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // В будущем можно добавить логику для переключения между разными основными категориями
+        }
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            
+            // Закрываем мобильное меню при клике вне его
+            document.addEventListener('click', function(event) {
+                const mobileNav = document.getElementById('mobileNav');
+                const menuBtn = document.querySelector('.mobile-menu-btn');
+                
+                if (mobileNav.classList.contains('active') && 
+                    !mobileNav.contains(event.target) && 
+                    !menuBtn.contains(event.target)) {
+                    mobileNav.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

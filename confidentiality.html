@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности | CleanBay - Септики для Иркутской области</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2A9D8F;
+            --primary-dark: #1D7874;
+            --secondary: #E76F51;
+            --accent: #E9C46A;
+            --dark: #264653;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --border: #E0E0E0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            font-weight: 400;
+            padding-top: 80px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            height: 80px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .phone {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .cart-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .cart-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            background: rgba(42, 157, 143, 0.1);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            z-index: 999;
+            padding: 1rem 0;
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 1rem 2rem;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav a:hover {
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--primary);
+        }
+
+        /* Policy Page Styles */
+        .policy-hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 100px 0 60px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .policy-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .policy-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .policy-content {
+            padding: 40px 0 80px;
+            background: white;
+        }
+
+        .policy-section {
+            margin-bottom: 3rem;
+        }
+
+        .policy-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+
+        .policy-section h3 {
+            font-size: 1.4rem;
+            margin: 2rem 0 1rem;
+            color: var(--primary);
+        }
+
+        .policy-text {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .policy-list {
+            list-style: none;
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .policy-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .policy-list li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .contact-info {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            margin: 2rem 0;
+        }
+
+        .contact-info h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .legal-info {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 1rem;
+            line-height: 1.4;
+        }
+
+        /* Медиа-запросы для мобильных устройств */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            header {
+                height: 70px;
+                padding: 0.8rem 0;
+            }
+            
+            .policy-hero {
+                padding: 80px 0 40px;
+                margin-bottom: 40px;
+            }
+            
+            .policy-hero h1 { 
+                font-size: 2.2rem; 
+                margin-bottom: 1rem;
+            }
+            
+            .policy-hero p { 
+                font-size: 1.1rem; 
+            }
+            
+            .policy-content {
+                padding: 20px 0 60px;
+            }
+            
+            .policy-section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .policy-section h3 {
+                font-size: 1.3rem;
+            }
+            
+            /* Скрываем обычную навигацию на мобильных */
+            nav { 
+                display: none; 
+            }
+            
+            /* Показываем кнопку меню на мобильных */
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-right { 
+                gap: 0.8rem; 
+            }
+            
+            .phone { 
+                font-size: 0.85rem; 
+            }
+            
+            .cart-btn span { 
+                display: none; 
+            }
+            
+            .cart-btn { 
+                padding: 8px 10px; 
+            }
+            
+            .footer-links { 
+                flex-direction: column; 
+                gap: 1rem; 
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .policy-hero h1 { 
+                font-size: 1.8rem; 
+            }
+            
+            .policy-hero p { 
+                font-size: 1rem; 
+            }
+            
+            .policy-section h2 {
+                font-size: 1.6rem;
+            }
+            
+            .policy-section h3 {
+                font-size: 1.2rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .phone {
+                font-size: 0.8rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Clean<span>Bay</span></div>
+            
+            <!-- Обычная навигация для десктопа -->
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/catalog">Каталог</a>
+                <a href="/faq">Вопросы</a>
+                <a href="/#quiz">Расчет</a>
+            </nav>
+            
+            <div class="header-right">
+                <div class="phone">+7 (933) 190-19-82</div>
+                <a href="/cart" class="cart-btn">
+                    🛒 <span>Корзина</span>
+                    <div class="cart-count" id="cartCount">0</div>
+                </a>
+                <!-- Кнопка мобильного меню -->
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+        
+        <!-- Мобильная навигация -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="/" onclick="toggleMobileMenu()">Главная</a>
+            <a href="/catalog" onclick="toggleMobileMenu()">Каталог</a>
+            <a href="/faq" onclick="toggleMobileMenu()">Вопросы</a>
+            <a href="/#quiz" onclick="toggleMobileMenu()">Расчет</a>
+        </div>
+    </header>
+
+    <!-- Policy Hero -->
+    <section class="policy-hero">
+        <div class="container">
+            <h1>Политика конфиденциальности</h1>
+            <p>Политика в отношении обработки персональных данных</p>
+        </div>
+    </section>
+
+    <!-- Policy Content -->
+    <section class="policy-content">
+        <div class="container">
+            <div class="policy-section">
+                <h2>Политика в отношении обработки персональных данных</h2>
+                <p class="policy-text">
+                    Настоящая Политика в отношении обработки персональных данных (далее — «Политика») разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» (далее — «152-ФЗ») и определяет порядок обработки и защиты персональных данных владельцем сайта "cleanbay.ru" (далее — «Оператор»).
+                </p>
+            </div>
+
+            <div class="policy-section">
+                <h2>1. Основные понятия</h2>
+                <p class="policy-text">
+                    В настоящей Политике используются следующие основные понятия:
+                </p>
+                <ul class="policy-list">
+                    <li><strong>Оператор</strong> – ИП Осипов А.С., ИНН 380117126847, ОГРНИП 325385000048843, 664049, Иркутская обл., г. Иркутск, мкр. Юбилейный д.68 кв.68, самостоятельно организующее и осуществляющее обработку персональных данных.</li>
+                    <li><strong>Персональные данные</strong> – любая информация, относящаяся к прямо или косвенно определенному или определяемому физическому лицу (субъекту персональных данных).</li>
+                    <li><strong>Обработка персональных данных</strong> – любое действие (операция) или совокупность действий (операций), совершаемых с использованием средств автоматизации или без использования таких средств с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных.</li>
+                    <li><strong>Субъект персональных данных</strong> – физическое лицо, которое заполнило форму обратной связи на сайте "cleanbay.ru" и предоставило свои персональные данные.</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>2. Цели сбора и обработки персональных данных</h2>
+                <p class="policy-text">
+                    Оператор обрабатывает персональные данные Субъектов в следующих целях:
+                </p>
+                <ul class="policy-list">
+                    <li>Обработка входящих запросов и обратной связи от Субъектов.</li>
+                    <li>Идентификация Субъекта для связи с ним.</li>
+                    <li>Информирование о выбранном Субъектом продукте/услуге.</li>
+                    <li>Заключение и исполнение договоров с Субъектом.</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>3. Перечень обрабатываемых персональных данных</h2>
+                <p class="policy-text">
+                    Оператор обрабатывает следующие персональные данные, которые Субъект предоставляет добровольно, заполняя форму обратной связи на сайте:
+                </p>
+                <ul class="policy-list">
+                    <li>Фамилия, имя, отчество (ФИО).</li>
+                    <li>Адрес электронной почты (e-mail).</li>
+                    <li>Номер телефона.</li>
+                    <li>Данные о выбранном продукте/услуге (наименование, характеристики и т.д.).</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>4. Правовые основания обработки персональных данных</h2>
+                <p class="policy-text">
+                    Правовыми основаниями обработки персональных данных являются:
+                </p>
+                <ul class="policy-list">
+                    <li>Статья 6 Федерального закона № 152-ФЗ «О персональных данных».</li>
+                    <li>Уставные документы Оператора.</li>
+                    <li>Согласие Субъекта на обработку его персональных данных, выражаемое путем совершения конклюдентных действий (заполнения и отправки формы обратной связи на сайте).</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>5. Порядок и условия обработки персональных данных</h2>
+                <p class="policy-text">
+                    Обработка персональных данных осуществляется с согласия Субъекта.
+                </p>
+                <p class="policy-text">
+                    Передача персональных данных осуществляется в мессенджер Telegram для их дальнейшей обработки уполномоченным менеджером Оператора. Данная передача осуществляется на основании заключенного между Оператором и менеджером Соглашения о поручении обработки персональных данных, в котором менеджер обязуется соблюдать принципы и правила обработки персональных данных, установленные 152-ФЗ.
+                </p>
+                <p class="policy-text">
+                    Оператор не передает персональные данные третьим лицам, за исключением случаев, прямо предусмотренных законодательством Российской Федерации.
+                </p>
+                <p class="policy-text">
+                    Оператор принимает необходимые организационные и технические меры для защиты персональных данных от неправомерного или случайного доступа, уничтожения, изменения, блокирования, копирования, распространения, а также от иных неправомерных действий.
+                </p>
+                <p class="policy-text">
+                    Обработка персональных данных осуществляется до момента достижения целей обработки. По достижении целей обработки, а также в случае отзыва Субъектом согласия на обработку, персональные данные подлежат уничтожению.
+                </p>
+            </div>
+
+            <div class="policy-section">
+                <h2>6. Права субъекта персональных данных</h2>
+                <p class="policy-text">
+                    Субъект персональных данных имеет право:
+                </p>
+                <ul class="policy-list">
+                    <li>На доступ к своим персональным данным.</li>
+                    <li>На уточнение, блокирование или уничтожение своих персональных данных в случае, если они являются неполными, устаревшими, неточными, незаконно полученными или не являются необходимыми для заявленной цели обработки.</li>
+                    <li>На отзыв согласия на обработку персональных данных.</li>
+                    <li>На защиту своих прав и законных интересов, в том числе на обжалование в уполномоченный орган по защите прав субъектов персональных данных (Роскомнадзор).</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>7. Заключительные положения</h2>
+                <p class="policy-text">
+                    Иная информация, касающаяся порядка обработки персональных данных, может предоставляться Субъекту по его запросу.
+                </p>
+                <p class="policy-text">
+                    К настоящей Политике и отношениям между Субъектом и Оператором, возникающим в связи с применением Политики, подлежит применению право Российской Федерации.
+                </p>
+                <p class="policy-text">
+                    Все разногласия подлежат разрешению в соответствии с законодательством Российской Федерации.
+                </p>
+            </div>
+
+            <div class="policy-section">
+                <h2>8. Реквизиты Оператора</h2>
+                <div class="contact-info">
+                    <h3>Индивидуальный предприниматель Осипов Андрей Сергеевич</h3>
+                    <p><strong>Юридический адрес:</strong> 664049, Иркутская обл., г. Иркутск, мкр. Юбилейный д.68 кв.68</p>
+                    <p><strong>Почтовый адрес:</strong> 664049, Иркутская обл., г. Иркутск, мкр. Юбилейный д.68 кв.68</p>
+                    <p><strong>ИНН:</strong> 380117126847</p>
+                    <p><strong>ОГРН:</strong> 325385000048843</p>
+                    <p><strong>E-mail для обращений по вопросам обработки ПД:</strong> Baikal_pearl@bk.ru</p>
+                    <p><strong>Телефон:</strong> +79834001982</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CleanBay</h3>
+                    <p>Септики для Иркутской области и Республики Бурятия. Надежные решения для вашего комфорта.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📞 +7 (933) 190-19-82</p>
+                    <p>📧 info@cleanbay.ru</p>
+                    <p>📍 Иркутская обл. пос.Молодёжный 1/1А</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Режим работы</h3>
+                    <p>Пн-Пт: 9:00 - 18:00</p>
+                    <p>Сб: 10:00 - 16:00</p>
+                    <p>Вс: выходной</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="/confidentiality">Политика конфиденциальности</a>
+                </div>
+                
+                <p>ИП Осипов Андрей Сергеевич | ИНН: 380117126847</p>
+                
+                <div class="legal-info">
+                    Сайт носит информационный характер и ни при каких условиях не является публичной офертой, определяемой положениями Статьи 437(2) ГК РФ.
+                </div>
+                
+                <p style="margin-top: 1rem;">© 2024 CleanBay. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Функция для мобильного меню
+        function toggleMobileMenu() {
+            const mobileNav = document.getElementById('mobileNav');
+            mobileNav.classList.toggle('active');
+        }
+
+        // Закрытие мобильного меню при клике вне его
+        document.addEventListener('click', function(event) {
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (mobileNav.classList.contains('active') && 
+                !mobileNav.contains(event.target) && 
+                !mobileMenuBtn.contains(event.target)) {
+                mobileNav.classList.remove('active');
+            }
+        });
+
+        // Корзина
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+        
+        // Инициализация корзины при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

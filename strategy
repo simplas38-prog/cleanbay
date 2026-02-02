@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Механизмы стимулирования продаж в несезон «Биопорт»</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .document-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2a8cb5 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .header .date {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        /* Типография */
+        h2 {
+            color: #1a5f7a;
+            font-size: 1.8rem;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eaeaea;
+            font-weight: 600;
+        }
+        
+        h3 {
+            color: #2a8cb5;
+            font-size: 1.4rem;
+            margin: 30px 0 15px 0;
+            font-weight: 600;
+        }
+        
+        h4 {
+            color: #333;
+            font-size: 1.2rem;
+            margin: 25px 0 10px 0;
+            font-weight: 600;
+        }
+        
+        p {
+            margin: 15px 0;
+            font-size: 1.05rem;
+        }
+        
+        strong {
+            color: #1a5f7a;
+            font-weight: 600;
+        }
+        
+        /* Списки */
+        ul, ol {
+            margin: 15px 0 15px 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+            font-size: 1.05rem;
+        }
+        
+        /* Стратегии */
+        .strategy {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #2a8cb5;
+        }
+        
+        .strategy-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .strategy-number {
+            background: #2a8cb5;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .strategy-title {
+            color: #1a5f7a;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .client-profile {
+            background: #e6f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 3px solid #1a5f7a;
+        }
+        
+        .client-profile h5 {
+            color: #1a5f7a;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        /* Блоки опасностей */
+        .danger-block {
+            background: #fff5f5;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b35;
+        }
+        
+        .danger-title {
+            color: #ff6b35;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .protection-title {
+            color: #2a8cb5;
+            font-weight: bold;
+            margin: 15px 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Диалоговые блоки */
+        .dialogue-block {
+            background: #f0f8ff;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid #d1e7ff;
+        }
+        
+        .dialogue-title {
+            color: #1a5f7a;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .speaker {
+            font-weight: 600;
+            color: #2a8cb5;
+            margin: 15px 0 5px 0;
+        }
+        
+        .dialogue-text {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 3px solid #2a8cb5;
+        }
+        
+        /* Варианты предложений */
+        .offer-option {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #eaeaea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .offer-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .offer-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .offer-badge {
+            background: #ff6b35;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .offer-title {
+            color: #1a5f7a;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        /* Чек-лист */
+        .checklist {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .checklist-title {
+            color: #1a5f7a;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #2a8cb5;
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        /* Цели и показатели */
+        .metrics {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2a8cb5 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .metrics-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35;
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        /* Разделители */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+            margin: 40px 0;
+        }
+        
+        .section-divider {
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .section-divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+        
+        .divider-text {
+            background: white;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* Кнопки для печати и сохранения */
+        @media print {
+            .no-print {
+                display: none;
+            }
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+            justify-content: center;
+        }
+        
+        .action-button {
+            padding: 12px 24px;
+            background: #2a8cb5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .action-button:hover {
+            background: #1a5f7a;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header, .content {
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="document-container">
+        <div class="header">
+            <h1>Механизмы стимулирования продаж в несезон «Биопорт»</h1>
+            <div class="date">Внутренний документ для команды продаж</div>
+        </div>
+        
+        <div class="content">
+            <h2>Введение: Сезонность и как мы её обходим</h2>
+            
+            <p><strong>Проблема:</strong> Пик строительства и монтажа очистных сооружений — с мая по сентябрь. В несезон (октябрь-апрель) клиенты откладывают закупки, что приводит к «простою» продаж и выручки.</p>
+            
+            <p><strong>Решение:</strong> Мы трансформируем ключевое препятствие («сейчас не сезон, я подумаю к весне») в финансовую и логистическую выгоду для клиента. Мы продаем не монтаж «прямо сейчас», а <strong>выгодную сделку с отсроченной отгрузкой</strong>.</p>
+            
+            <hr>
+            
+            <h2>1. Детализация стратегий и правовые рамки</h2>
+            
+            <div class="strategy">
+                <div class="strategy-header">
+                    <div class="strategy-number">1</div>
+                    <div class="strategy-title">«Раннее бронирование» (100% предоплата + бесплатное хранение)</div>
+                </div>
+                
+                <p><strong>Суть:</strong> Клиент покупает оборудование сейчас по текущей цене, а забирает (или мы доставляем и монтируем) в удобную для него дату в будущем. До этой даты оборудование бесплатно хранится на нашем складе.</p>
+                
+                <div class="client-profile">
+                    <h5>Целевой клиент</h5>
+                    <p>Клиент с выделенным бюджетом на год, который планирует строительство весной/летом и хочет защититься от роста цен и дефицита.</p>
+                </div>
+                
+                <h4>Юридическое оформление:</h4>
+                <ol>
+                    <li><strong>Договор купли-продажи</strong> с особыми условиями поставки.</li>
+                    <li><strong>Ключевые пункты в договоре:</strong>
+                        <ul>
+                            <li><strong>Цена:</strong> Фиксируется на дату подписания договора и 100% оплаты.</li>
+                            <li><strong>Момент перехода права собственности:</strong> Право собственности переходит к Покупателю с момента полной оплаты.</li>
+                            <li><strong>Обязанность Продавца по хранению:</strong> «Продавец обязуется обеспечить бесплатное ответственное хранение Товара на собственном складе до даты отгрузки, согласованной Сторонами в дополнительном соглашении». <strong>Ответственное хранение</strong> означает нашу материальную ответственность за сохранность.</li>
+                            <li><strong>Дата отгрузки:</strong> Определяется как «не позднее [число] сентября 2025 года» или «в течение 5 рабочих дней с даты получения письменной заявки от Покупателя». Это защищает нас от вечного хранения.</li>
+                            <li><strong>Форс-мажор и риски:</strong> Прописать, что риски случайной гибели товара после перехода права собственности несет Покупатель, но ответственность за надлежащие условия хранения — на нас.</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <div class="danger-block">
+                    <div class="danger-title">⚠ Подводные камни и защита:</div>
+                    
+                    <p><strong>Камень:</strong> Клиент может передумать и требовать возврата денег за неотгруженный товар.</p>
+                    
+                    <div class="protection-title">🛡 Защита:</div>
+                    <p>В договоре четко прописываем: «В случае одностороннего отказа Покупателя от договора до даты отгрузки, уплаченные денежные средства возвращаются за вычетом 30% от суммы договора в качестве компенсации расходов на хранение и резервирование товара». Альтернатива — не возврат, а право клиента переназначить товар на другое юрлицо (продать третьему лицу).</p>
+                    
+                    <p><strong>Камень:</strong> Складские затраты и «заморозка» товара на складе.</p>
+                    
+                    <div class="protection-title">🛡 Защита:</div>
+                    <p>Внедряем лимит по сроку бесплатного хранения (например, до 1 октября 2025 года). После этой даты автоматически начинает начисляться плата за хранение.</p>
+                </div>
+            </div>
+            
+            <div class="strategy">
+                <div class="strategy-header">
+                    <div class="strategy-number">2</div>
+                    <div class="strategy-title">«Рассрочка без переплаты» (Рассрочка + бесплатное хранение)</div>
+                </div>
+                
+                <p><strong>Суть:</strong> Клиент вносит первый взнос (30-50%), остальное выплачивает по графику до даты отгрузки. Товар резервируется и хранится бесплатно. Фактически, это товарный кредит без процентов от нас.</p>
+                
+                <div class="client-profile">
+                    <h5>Целевой клиент</h5>
+                    <p>Клиент, который хочет распределить финансовую нагрузку, зафиксировать цену, но не имеет всей суммы сразу.</p>
+                </div>
+                
+                <h4>Юридическое оформление:</h4>
+                <ol>
+                    <li><strong>Договор купли-продажи с условием о рассрочке платежа (ст. 489 ГК РФ).</strong></li>
+                    <li><strong>Ключевые пункты:</strong>
+                        <ul>
+                            <li><strong>График платежей:</strong> Четкий календарный план с датами и суммами. Последний платеж должен быть внесен <strong>до</strong> даты отгрузки.</li>
+                            <li><strong>Последствия просрочки:</strong> «В случае просрочки платежа более чем на 10 (десять) рабочих дней, Продавец вправе в одностороннем порядке отказаться от договора. Уплаченные Покупателем суммы удерживаются Продавцом в качестве платы за оказанные услуги по хранению Товара и компенсации упущенной выгоды, связанной с резервированием Товара».</li>
+                            <li><strong>Переход права собственности:</strong> Право собственности переходит к Покупателю только после полной оплаты всей суммы. До этого момента мы вправе распоряжаться товаром (это ключевая защита!).</li>
+                            <li><strong>Хранение:</strong> Аналогично стратегии 1, но с привязкой к графику платежей.</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <div class="danger-block">
+                    <div class="danger-title">⚠ Подводные камни и защита:</div>
+                    
+                    <p><strong>Камень:</strong> Риск невнесения последних платежей. У нас на складе «висит» почти оплаченный, но юридически наш товар.</p>
+                    
+                    <div class="protection-title">🛡 Защита:</div>
+                    <p>Четкий пункт о последствиях расторжения (см. выше). После расторжения мы возвращаем товар в продажу, а удержанные средства покрывают наши издержки. Для клиента это стимул довести сделку до конца.</p>
+                    
+                    <p><strong>Камень:</strong> Учет дебиторской задолженности и контроль за графиком.</p>
+                    
+                    <div class="protection-title">🛡 Защита:</div>
+                    <p>Автоматизация напоминаний в CRM о приближающихся датах платежей.</p>
+                </div>
+            </div>
+            
+            <div class="strategy">
+                <div class="strategy-header">
+                    <div class="strategy-number">3</div>
+                    <div class="strategy-title">«Опцион на поставку» (Бронирующий платеж)</div>
+                </div>
+                
+                <p><strong>Суть:</strong> Клиент вносит невозвращаемый платеж (10-25% от стоимости) за право забрать товар по фиксированной цене в оговоренный период. Этот платеж — плата за бронь и хранение. При выкупе он засчитывается в стоимость. При отказе — не возвращается.</p>
+                
+                <div class="client-profile">
+                    <h5>Целевой клиент</h5>
+                    <p>Клиент, который еще не полностью уверен в проекте (ждет разрешений, финансирования), но хочет «застолбить» цену и модель.</p>
+                </div>
+                
+                <h4>Юридическое оформление:</h4>
+                <ol>
+                    <li><strong>Предварительный договор (опционный) или Договор на оказание услуг по резервированию и ответственного хранения товара.</strong></li>
+                    <li><strong>Ключевая конструкция:</strong> Два отдельных, но связанных документа:
+                        <ul>
+                            <li><strong>Договор оказания услуг:</strong> Клиент оплачивает услугу «Резервирование товара и ответственное хранение сроком до [дата]». Стоимость услуги = размер опционного платежа. В приложении к договору — спецификация зарезервированного товара и его фиксированная цена.</li>
+                            <li><strong>Опцион на заключение договора купли-продажи:</strong> Клиент имеет право (но не обязанность) в течение срока действия опциона заключить основной договор купли-продажи. Сумма, уплаченная по первому договору, зачитывается в счет оплаты по второму.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Пункт о «сгорании» опциона:</strong> «В случае, если Покупатель не воспользовался правом на заключение Договора купли-продажи в согласованный срок, предоплата не возвращается, а договор на оказание услуг считается исполненным надлежащим образом».</li>
+                </ol>
+                
+                <div class="danger-block">
+                    <div class="danger-title">⚠ Подводные камни и защита:</div>
+                    
+                    <p><strong>Камень:</strong> Клиент может считать платеж авансом и требовать его возврата при отказе.</p>
+                    
+                    <div class="protection-title">🛡 Защита:</div>
+                    <p><strong>Никаких слов «аванс» или «предоплата».</strong> Только «плата за услугу резервирования и хранения». Услуга оказана (товар был зарезервирован и хранился), значит, оплата не возвращается. Это должно быть кристально ясно в договоре и в коммерческом предложении.</p>
+                    
+                    <p><strong>Камень:</strong> Сложность объяснения схемы менеджерами.</p>
+                    
+                    <div class="protection-title">🛡 Защита:</div>
+                    <p>Создать простую схему-инфографику для клиента: «Платите за бронь → Цена заморожена → Решаете брать = бонус к оплате; Не берете = оплачено хранение».</p>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <h2>2. Интеграция в скрипт продаж</h2>
+            
+            <div class="dialogue-block">
+                <div class="dialogue-title">Работа с ключевым возражением «СЕЙЧАС НЕ СЕЗОН, ПОЗВОНИТЕ ВЕСНОЙ»</div>
+                
+                <div class="speaker">Диалог после фазы диагностики:</div>
+                
+                <div class="dialogue-text">
+                    <div class="speaker">Менеджер:</div>
+                    <p>«[Имя Клиента], именно поэтому сейчас — идеальное время для заключения сделки. Позвольте объяснить, почему наши клиенты-девелоперы/владельцы баз принимают решение именно в несезон».</p>
+                </div>
+                
+                <div class="speaker">Предложение выгоды (3 варианта на выбор):</div>
+                
+                <div class="offer-option">
+                    <div class="offer-header">
+                        <div class="offer-badge">Вариант 1</div>
+                        <div class="offer-title">Просто и сильно</div>
+                    </div>
+                    <p>«Сейчас мы запустили программу <strong>«Раннее бронирование»</strong>. Вы можете приобрести и оплатить установку сегодня по сегодняшней цене, а мы обеспечим вам <strong>бесплатное ответственное хранение</strong> на нашем складе вплоть до того дня, когда вам нужно будет начать монтаж — хоть в мае. Вы получаете <strong>две выгоды</strong>: защищаетесь от роста цен весной (а он обычно 10-15%) и снимаете с себя головную боль, где и как хранить дорогостоящее оборудование. Это как купить тур зимой по цене летнего распродаж. Вам интересны такие условия?»</p>
+                </div>
+                
+                <div class="offer-option">
+                    <div class="offer-header">
+                        <div class="offer-badge">Вариант 2</div>
+                        <div class="offer-title">Для колебаний по бюджету</div>
+                    </div>
+                    <p>«Понимаю вопрос с бюджетом. Поэтому для таких проектов у нас есть программа <strong>«Фиксация цены в рассрочку»</strong>. Вы можете сейчас зафиксировать цену и модель, внести только 30%, а остальное оплачивать по комфортному графику до весны. Все это время оборудование будет за вами зарезервировано и храниться у нас бесплатно. Вы разбиваете платеж, сохраняете цену и точно знаете, что в сезон у вас уже будет готовое решение. Хотите, я подготовлю для вас такой индивидуальный график платежей?»</p>
+                </div>
+                
+                <div class="offer-option">
+                    <div class="offer-header">
+                        <div class="offer-badge">Вариант 3</div>
+                        <div class="offer-title">Для неопределенных клиентов</div>
+                    </div>
+                    <p>«Чтобы вы могли спокойно планировать, не принимая окончательного решения, у нас есть опция <strong>«Гарантированная цена»</strong>. Вы вносите символический платеж в размере 15% от суммы — это ваша страховка от роста цены и плата за резерв на нашем складе. Мы заключаем доп. соглашение, в котором фиксируем модель и стоимость. Если к весне вы решите приобрести — этот платеж идет в счет оплаты, а хранение было для вас бесплатным. Если вдруг планы изменятся — вы ничего не теряете, так как эти средства являются оплатой нашей услуги по резервированию и хранению для вас в течение всего этого срока. Это дает вам время и гарантию. Рассмотрим такой вариант?»</p>
+                </div>
+                
+                <div class="dialogue-text">
+                    <div class="speaker">Следующий шаг после согласия:</div>
+                    <p>«Отлично! Чтобы подготовить для вас индивидуальное коммерческое предложение с подробным описанием выбранной программы и договор, мне нужно уточнить пару деталей по планируемому объекту...»</p>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <h2>3. План внедрения для команды (Checklist)</h2>
+            
+            <div class="checklist">
+                <div class="checklist-title">Чек-лист внедрения</div>
+                
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>Юрист:</strong> Подготовить 3 шаблона договоров (100%+хранение, Рассрочка+хранение, Опцион).
+                    </div>
+                </div>
+                
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>Маркетинг/Продажи:</strong> Создать 3 отдельных листа КП с подробным описанием программ, выгод и инфографикой.
+                    </div>
+                </div>
+                
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>Обучение команды:</strong> Провести тренинговую сессию с менеджерами по отработке скрипта, разбору всех «подводных камней» в общении и ответам на вопросы клиентов по договорам.
+                    </div>
+                </div>
+                
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>Настройка CRM:</strong> Создать новые статусы и этапы воронки: «КП с ранним бронированием отправлено», «Договор на бронь подготовлен», «Товар зарезервирован».
+                    </div>
+                </div>
+                
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>Пилот:</strong> Запустить скрипт на 20 «теплых» лидах из существующей базы для обкатки.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="metrics">
+                <div class="metrics-title">Финансовая цель</div>
+                <div class="metric-value">1-2%</div>
+                <p style="text-align: center; opacity: 0.9;">Конверсия из холодного контакта в сделку по одной из программ в несезон должна составлять 1-2%. Это даст равномерный cash flow и загрузку производства/снабжения на опережение.</p>
+            </div>
+            
+            <div class="section-divider">
+                <div class="divider-text">Документ подготовлен для внутреннего использования командой продаж</div>
+            </div>
+            
+            <div class="action-buttons no-print">
+                <button class="action-button" onclick="window.print()">📄 Распечатать документ</button>
+                <button class="action-button" onclick="saveAsPDF()">💾 Сохранить как PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Функция для отметки чекбоксов при клике
+        document.querySelectorAll('.checkbox').forEach(checkbox => {
+            checkbox.addEventListener('click', function() {
+                this.classList.toggle('checked');
+                this.innerHTML = this.classList.contains('checked') ? '✓' : '';
+                this.style.backgroundColor = this.classList.contains('checked') ? '#2a8cb5' : '';
+                this.style.color = this.classList.contains('checked') ? 'white' : '';
+            });
+        });
+        
+        // Функция для сохранения как PDF (упрощенная версия)
+        function saveAsPDF() {
+            alert('Для сохранения как PDF используйте функцию печати браузера и выберите "Сохранить как PDF" в настройках принтера.');
+            window.print();
+        }
+        
+        // Добавляем дату в документ
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateElement = document.querySelector('.date');
+            if (dateElement) {
+                const now = new Date();
+                const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                dateElement.textContent = `Обновлено: ${now.toLocaleDateString('ru-RU', options)}`;
+            }
+        });
+    </script>
+</body>
+</html>

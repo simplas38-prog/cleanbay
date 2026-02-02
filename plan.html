@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чек-лист подготовки к запуску проектов</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            padding: 10px;
+            background-color: #e8f4fc;
+            border-left: 4px solid #3498db;
+        }
+        h3 {
+            color: #16a085;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #27ae60;
+            margin-top: 20px;
+        }
+        .deadline {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px 15px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .responsible {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 8px 15px;
+            margin: 10px 0;
+            display: inline-block;
+        }
+        .checkbox-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .checkbox-list li {
+            padding: 8px 0 8px 35px;
+            position: relative;
+            margin-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .checkbox-list li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            font-size: 1.2em;
+            color: #7f8c8d;
+        }
+        .sub-checklist {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+        .note {
+            background-color: #f8f9fa;
+            border-left: 3px solid #6c757d;
+            padding: 10px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .product-list {
+            list-style-type: square;
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+        .product-list li {
+            margin-bottom: 5px;
+        }
+        hr {
+            border: none;
+            height: 2px;
+            background-color: #e0e0e0;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="section">
+    <h1>Чек-лист подготовки к запуску проектов</h1>
+    
+    <p><strong>Цель:</strong> Завершить подготовку и начать активные продажи в кратчайшие сроки</p>
+    <p><strong>Участники:</strong> Руководитель, Менеджер, Инженер.</p>
+</div>
+
+<hr>
+
+<div class="section">
+    <h2>1. Первичная настройка и внедрение CRM (Битрикс24)</h2>
+    
+    <div class="deadline">Срок: ???</div>
+    <div class="responsible">Ответственный: Ярослав</div>
+    
+    <h3>1.1. Базовая структура</h3>
+    <ul class="checkbox-list">
+        <li>Создать структуру компании в CRM: Руководитель, Менеджер, Инженер.</li>
+        <li>Настроить права доступа и персональные рабочие пространства (представления) для каждой роли.</li>
+        <li>Запросить у сотрудников доступы к их аккаунтам для настройки.</li>
+    </ul>
+    
+    <h3>1.2. Организация воронок и проектов</h3>
+    <ul class="checkbox-list">
+        <li>Создать единую воронку продаж с четкими стадиями, адаптированными под разнонаправленную деятельность:
+            <ul class="product-list">
+                <li>Очистные сооружения для малоэтажного строительства</li>
+                <li>Модульные плавучие сооружения</li>
+                <li>Инвентарь из ПНД для сельхознужд</li>
+            </ul>
+        </li>
+        <li>Настроить разделение задач по проектам для упрощения учета.</li>
+    </ul>
+    
+    <h3>1.3. Автоматизация процессов</h3>
+    <ul class="checkbox-list">
+        <li>Разработать и утвердить систему статусов и полей (переменных) для карточек лидов и сделок.</li>
+        <li>Настроить бизнес-процессы (роботы) на основе переменных для автоматизации рутинных операций (настройка лидов, назначение задач, напоминания).</li>
+        <li>Протестировать основные сценарии работы (создание лида → задача менеджеру → задача инженеру → закрытие сделки).</li>
+    </ul>
+    
+    <h3>1.4. Цели настройки (бесплатный тариф)</h3>
+    <ul class="checkbox-list">
+        <li>Обеспечить прозрачную отчетность по задачам и эффективности сотрудников.</li>
+        <li>Реализовать контроль всех этапов коммуникации с лидами.</li>
+        <li>Внедрить максимально возможный уровень автоматизации в рамках тарифа.</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>2. Подготовка отдела продаж</h2>
+    
+    <div class="deadline">Срок: ???</div>
+    <div class="responsible">Ответственный: Ярослав</div>
+    
+    <h3>2.1. Работа со скриптами</h3>
+    <ul class="checkbox-list">
+        <li>Провести созвон с руководителем для доработки имеющихся скриптов:
+            <div class="sub-checklist">
+                <ul class="checkbox-list">
+                    <li>[Скрипт и план]</li>
+                    <li>[Скрипт остатки]</li>
+                </ul>
+            </div>
+        </li>
+        <li>Утвердить финальные версии скриптов для первичного и последующих контактов.</li>
+    </ul>
+    
+    <h3>2.2. Формирование клиентских баз</h3>
+    <ul class="checkbox-list">
+        <li>Найти, приобрести или самостоятельно сформировать целевые базы контактов для:
+            <ul class="product-list">
+                <li>Холодных звонков</li>
+                <li>E-mail-рассылок коммерческих предложений (КП)</li>
+            </ul>
+        </li>
+        <li>Загрузить базы в CRM и сегментировать по направлениям бизнеса.</li>
+    </ul>
+    
+    <h3>2.3. Процесс холодных звонков</h3>
+    <ul class="checkbox-list">
+        <li>Разработать и внедрить ежедневный план по количеству и времени звонков.</li>
+        <li>Провести практическое обучение Менеджера (Егора) технике звонков.</li>
+        <li>Настроить запись и расшифровку разговоров для последующего анализа.</li>
+        <li>Ввести правило: еженедельно анализировать записи и вносить корректировки в скрипты.</li>
+    </ul>
+    
+    <h3>2.4. E-mail-рассылки и КП</h3>
+    <ul class="checkbox-list">
+        <li>Подготовить шаблоны писем для ежедневных рассылок.</li>
+        <li>Загрузить в CRM базовые КП для разных направлений:
+            <div class="sub-checklist">
+                <ul class="checkbox-list">
+                    <li>[CleanBay - Для турбаз и кемпингов.pdf]</li>
+                    <li>[CleanBay - Септики для застройщиков.pdf]</li>
+                </ul>
+            </div>
+        </li>
+        <li>Настроить процесс оперативного создания персональных КП после первого контакта на основе анализа бизнеса клиента.</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>3. Маркетинг</h2>
+    
+    <div class="deadline">Срок: ???</div>
+    <div class="responsible">Ответственный: Ярослав</div>
+    
+    <h3>3.1. Анализ и подготовка</h3>
+    <ul class="checkbox-list">
+        <li>Уточнить, кто наша аудитория для каждого продукта (кто покупает септики, плавучки, инвентарь).</li>
+        <li>Составить список основных преимуществ наших продуктов.</li>
+        <li>Подготовить список ключевых слов и запросов для b2b рекламы.</li>
+    </ul>
+    
+    <h3>3.2. Упаковка и материалы</h3>
+    <ul class="checkbox-list">
+        <li><strong>Сайты:</strong> Составить список того, что нужно поменять или добавить на сайте.</li>
+        <li><strong>Для всех продуктов:</strong> Подготовить хорошие фотографии/схемы, описания.</li>
+        <li>Создать несколько вариантов рекламных баннеров (картинок) для разных площадок.</li>
+        <li>Подготовить тексты для рекламы (короткие и понятные).</li>
+    </ul>
+    
+    <h3>3.3. Настройка рекламы и продвижения</h3>
+    <div class="deadline">Срок: ???</div>
+    
+    <h4>3.3.1. Яндекс (основной канал)</h4>
+    <ul class="checkbox-list">
+        <li><strong>Яндекс.Директ (контекст):</strong> Настроить показ рекламы на наши ключевые запросы.</li>
+        <li><strong>Яндекс.Услуги:</strong> Разместить и заполнить карточки компании по всем услугам.</li>
+        <li><strong>Яндекс.Карты:</strong> Проверить и обновить всю информацию о компании (адрес, телефон, фото).</li>
+    </ul>
+    
+    <h4>3.3.2. Социальные сети (таргетированная реклама)</h4>
+    <ul class="checkbox-list">
+        <li><strong>ВКонтакте:</strong> Настроить таргет на нашу аудиторию по интересам и геолокации.</li>
+        <li><strong>Одноклассники:</strong> Аналогично ВК.</li>
+        <li><strong>Telegram:</strong> Изучить варианты рекламы в тематических каналах.</li>
+        <li><strong>Мэйл.ру:</strong> Рассмотреть как дополнительную площадку.</li>
+    </ul>
+    
+    <h4>3.3.3. Другие площадки</h4>
+    <ul class="checkbox-list">
+        <li><strong>2ГИС:</strong> Полностью заполнить и актуализировать карточку компании.</li>
+        <li><strong>Наружная реклама:</strong> Определить места для размещения (щиты, указатели/мини-баннеры в местах скопления ЦА), подготовить макеты, заказать печать, разместить.</li>
+        <li><strong>Авито:</strong> Разместить объявления о продуктах, проанализировать конкурентов, выйти на первые позиции.</li>
+    </ul>
+    
+    <h3>3.4. Автоматизация заявок</h3>
+    <ul class="checkbox-list">
+        <li><strong>Telegram-бот:</strong> Определить, какие вопросы он будет задавать клиентам (имя, телефон, какой продукт интересует).</li>
+        <li>Настроить автоматическую отправку заявок из бота в нашу CRM (Битрикс24) или на почту.</li>
+    </ul>
+    
+    <h3>3.5. Что делать ежедневно после запуска</h3>
+    <ul class="checkbox-list">
+        <li>Проверять статистику по рекламе: сколько потратили, сколько звонков/заявок получили.</li>
+        <li>Отмечать, какая реклама работает лучше, а какая хуже.</li>
+        <li>Оперативно корректировать объявления, которые не дают результат (менять текст, картинку, настройки).</li>
+        <li>Отвечать на заявки и комментарии в соцсетях и на площадках.</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>4. Система отчетности</h2>
+    
+    <div class="deadline">Срок: ???</div>
+    <div class="responsible">Ответственный: Ярослав</div>
+    
+    <h3>4.1. Ежедневная отчетность</h3>
+    <ul class="checkbox-list">
+        <li>Определить ключевые показатели (KPI) для каждого сотрудника (количество звонков, задач, конверсия).</li>
+        <li>Настроить в CRM дашборды или отчеты для ежедневного контроля этих показателей.</li>
+        <li>Внедрить правило ежедневного краткого подведения итогов в конце рабочего дня.</li>
+    </ul>
+    
+    <h3>4.2. Отчетность по проектам</h3>
+    <ul class="checkbox-list">
+        <li>Настроить воронки продаж в CRM для отслеживания статусов всех лидов и сделок в реальном времени.</li>
+        <li>Определить периодичность (еженедельно) для анализа воронок по каждому направлению деятельности.</li>
+    </ul>
+</div>
+
+<hr>
+
+<script>
+    // Простой скрипт для работы с чекбоксами
+    document.addEventListener('DOMContentLoaded', function() {
+        const checkboxes = document.querySelectorAll('.checkbox-list li');
+        
+        checkboxes.forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (e.target.tagName === 'LI') {
+                    const currentSymbol = this.style.getPropertyValue('--checkbox-symbol') || '☐';
+                    
+                    if (currentSymbol === '☐') {
+                        this.style.setProperty('--checkbox-symbol', '☑');
+                        this.style.color = '#27ae60';
+                        this.style.textDecoration = 'none';
+                    } else {
+                        this.style.setProperty('--checkbox-symbol', '☐');
+                        this.style.color = '';
+                        this.style.textDecoration = '';
+                    }
+                    
+                    this.style.setProperty('--checkbox-color', currentSymbol === '☐' ? '#27ae60' : '#7f8c8d');
+                    
+                    // Обновляем псевдоэлемент
+                    const newSymbol = currentSymbol === '☐' ? '☑' : '☐';
+                    this.style.setProperty('content', `"${newSymbol}"`, 'important');
+                }
+            });
+            
+            // Добавляем кастомные свойства для стилизации
+            item.style.setProperty('--checkbox-symbol', '☐');
+            item.style.setProperty('--checkbox-color', '#7f8c8d');
+            
+            // Стилизуем псевдоэлемент через атрибут style
+            const style = document.createElement('style');
+            style.textContent = `
+                .checkbox-list li::before {
+                    content: var(--checkbox-symbol) !important;
+                    color: var(--checkbox-color) !important;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+        
+        // Добавляем возможность сохранять состояние в localStorage
+        function saveCheckboxState() {
+            const states = {};
+            checkboxes.forEach((item, index) => {
+                const symbol = item.style.getPropertyValue('--checkbox-symbol') || '☐';
+                states[index] = symbol === '☑';
+            });
+            localStorage.setItem('checklistState', JSON.stringify(states));
+        }
+        
+        function loadCheckboxState() {
+            const saved = localStorage.getItem('checklistState');
+            if (saved) {
+                const states = JSON.parse(saved);
+                checkboxes.forEach((item, index) => {
+                    if (states[index]) {
+                        item.style.setProperty('--checkbox-symbol', '☑');
+                        item.style.color = '#27ae60';
+                        item.style.setProperty('--checkbox-color', '#27ae60');
+                    }
+                });
+            }
+        }
+        
+        // Загружаем сохраненное состояние
+        loadCheckboxState();
+        
+        // Сохраняем состояние при изменении
+        checkboxes.forEach(item => {
+            item.addEventListener('click', saveCheckboxState);
+        });
+        
+        // Кнопка сброса (можно добавить, если нужно)
+        const resetBtn = document.createElement('button');
+        resetBtn.textContent = 'Сбросить все чекбоксы';
+        resetBtn.style.cssText = `
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        `;
+        resetBtn.addEventListener('click', function() {
+            checkboxes.forEach(item => {
+                item.style.setProperty('--checkbox-symbol', '☐');
+                item.style.color = '';
+                item.style.setProperty('--checkbox-color', '#7f8c8d');
+            });
+            localStorage.removeItem('checklistState');
+        });
+        
+        document.body.appendChild(resetBtn);
+    });
+</script>
+
+</body>
+</html>
